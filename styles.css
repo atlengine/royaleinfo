@@ -895,7 +895,7 @@ tbody tr:hover {
   }
   .mobile-card {
     min-width: 0;
-    padding: 12px 14px;
+    padding: 6px 14px;
     border: 1px solid #eaecf3;
     border-radius: 10px;
     background: #fff;
@@ -906,7 +906,7 @@ tbody tr:hover {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-bottom: 10px;
+    padding-bottom: 2px;
     border-bottom: 1px solid #f0f1f5;
   }
   .mobile-card-header .card-cell {
@@ -915,9 +915,9 @@ tbody tr:hover {
   }
   .mobile-card-header .card-image,
   .mobile-card-header .card-placeholder {
-    width: 48px;
-    height: 59px;
-    flex-shrink: 0;
+  width: 52px;
+  height: auto;
+  align-self: stretch;
   }
   .mobile-card-header .card-name {
     font-size: calc(13px * var(--font-scale, 1));
@@ -930,7 +930,7 @@ tbody tr:hover {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    margin: 12px 0 0;
+    margin: 10px 0 0;
   }
   .mobile-card-detail {
     min-width: 0;
