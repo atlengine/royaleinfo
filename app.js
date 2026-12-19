@@ -289,6 +289,10 @@ playerSelect.addEventListener('change', () => showPlayer(players[Number(playerSe
 search.addEventListener('input', render);
 filter.addEventListener('change', render);
 minLevelFilter.addEventListener('change', render);
+function defaultSortDirection(key) {
+  return key === 'name' ? 1 : -1;
+}
+
 function setSort(key, direction) {
   if (mobileLayout.matches && key === 'starLevel') {
     key = 'name';
@@ -313,7 +317,7 @@ function setSort(key, direction) {
   render();
 }
 
-mobileSort.addEventListener('change', () => setSort(mobileSort.value, 1));
+mobileSort.addEventListener('change', () => setSort(mobileSort.value, defaultSortDirection(mobileSort.value)));
 mobileSortDirection.addEventListener('click', () => setSort(sortKey, -sortDirection));
 mobileLayout.addEventListener('change', (event) => {
   if (event.matches && sortKey === 'starLevel') setSort('name', 1);
@@ -321,7 +325,7 @@ mobileLayout.addEventListener('change', (event) => {
 document.querySelectorAll('th[data-sort]').forEach((header) => {
   header.querySelector('button').addEventListener('click', () => {
     const key = header.dataset.sort;
-    setSort(key, sortKey === key ? -sortDirection : 1);
+    setSort(key, sortKey === key ? -sortDirection : defaultSortDirection(key));
   });
 });
 loadCards();
