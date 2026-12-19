@@ -27,6 +27,8 @@ let sortDirection = -1;
 let hasData = false;
 let players = [];
 let koreanNames = {};
+let imagePreview;
+let previewIcon;
 
 function text(selector, value) {
   document.querySelector(selector).textContent = value;
@@ -34,6 +36,47 @@ function text(selector, value) {
 
 function number(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('ko-KR') : '—';
+}
+
+function hideImagePreview() {
+  previewIcon = null;
+  if (imagePreview) imagePreview.hidden = true;
+}
+
+function positionImagePreview() {
+  const iconRect = previewIcon.getBoundingClientRect();
+  const previewRect = imagePreview.getBoundingClientRect();
+  const gap = 8;
+  const right = iconRect.right + gap;
+  const left = right + previewRect.width <= window.innerWidth - gap
+    ? right
+    : Math.max(gap, iconRect.left - previewRect.width - gap);
+  imagePreview.style.left = `${left}px`;
+  imagePreview.style.top = `${Math.max(gap, Math.min(iconRect.top, window.innerHeight - previewRect.height - gap))}px`;
+}
+
+function showImagePreview(icon) {
+  if (mobileLayout.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (!imagePreview) {
+    imagePreview = document.createElement('img');
+    imagePreview.className = 'card-image-preview';
+    imagePreview.alt = '';
+    imagePreview.setAttribute('aria-hidden', 'true');
+    imagePreview.hidden = true;
+    document.body.append(imagePreview);
+  }
+  previewIcon = icon;
+  imagePreview.hidden = true;
+  imagePreview.onload = () => {
+    if (previewIcon !== icon || !icon.isConnected || mobileLayout.matches) return;
+    imagePreview.hidden = false;
+    positionImagePreview();
+  };
+  imagePreview.onerror = () => {
+    hideImagePreview();
+    console.error('카드 이미지 미리보기를 불러오지 못했습니다:', icon.src);
+  };
+  imagePreview.src = icon.currentSrc || icon.src;
 }
 
 function gameLevel(card, field) {
@@ -135,6 +178,7 @@ function compareCards(a, b) {
 }
 
 function render() {
+  hideImagePreview();
   const query = search.value.trim().toLocaleLowerCase();
   const minimumLevel = Number(minLevelFilter.value);
   const visible = cards.filter((card) => {
@@ -160,6 +204,8 @@ function render() {
       icon.src = iconUrl;
       icon.alt = '';
       icon.loading = 'lazy';
+      icon.addEventListener('mouseenter', () => showImagePreview(icon));
+      icon.addEventListener('mouseleave', hideImagePreview);
     } else {
       icon = document.createElement('span');
       icon.className = 'card-placeholder';
@@ -307,6 +353,10 @@ async function loadCards() {
 }
 
 playerSelect.addEventListener('change', () => showPlayer(players[Number(playerSelect.value)]));
+window.addEventListener('scroll', () => {
+  if (previewIcon && imagePreview && !imagePreview.hidden) positionImagePreview();
+}, true);
+window.addEventListener('resize', hideImagePreview);
 search.addEventListener('input', render);
 filter.addEventListener('change', render);
 minLevelFilter.addEventListener('change', render);

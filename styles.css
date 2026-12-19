@@ -472,6 +472,16 @@ tbody tr:hover {
   height: 48px;
   object-fit: contain;
 }
+.card-image-preview {
+  position: fixed;
+  z-index: 10;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px #20283d40);
+}
 .card-placeholder {
   width: 39px;
   height: 48px;
@@ -815,6 +825,9 @@ tbody tr:hover {
   display: none;
 }
 @media (max-width: 600px) {
+  .card-image-preview {
+    display: none;
+  }
   .player-picker select {
     min-width: 0;
     flex: 1;
