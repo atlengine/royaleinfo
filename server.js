@@ -3,11 +3,11 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const files = {
-  '/': ['public/index.html', 'text/html; charset=utf-8'],
-  '/styles.css': ['public/styles.css', 'text/css; charset=utf-8'],
-  '/app.js': ['public/app.js', 'text/javascript; charset=utf-8'],
+  '/': ['index.html', 'text/html; charset=utf-8'],
+  '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
+  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/cards.json': ['cards.json', 'application/json; charset=utf-8'],
-  '/card-names-ko.json': ['public/card-names-ko.json', 'application/json; charset=utf-8']
+  '/card-names-ko.json': ['card-names-ko.json', 'application/json; charset=utf-8']
 };
 const port = Number(process.env.PORT || 3000);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {

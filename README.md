@@ -45,7 +45,7 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
 
 ### 한글 카드명
 
-영어 카드명 아래에 한글 이름을 함께 표시하며 두 언어 모두 검색할 수 있습니다. 정렬은 기존 영어 이름 기준을 유지합니다. 카드 ID별 한글 이름은 `public/card-names-ko.json`에서 관리합니다. [RoyaleAPI 공개 한국어 번역 데이터](https://github.com/RoyaleAPI/cr-api-data/blob/master/docs/json/cards_i18n.json)를 기본으로 최신 카드명을 보완했으며, 화면에서 외부 번역 서비스를 호출하지 않습니다. 새 카드의 이름이 없으면 `번역 미등록`으로 표시하므로 해당 파일에 이름을 추가하세요. 기존 `cards.json`을 다시 수집할 필요는 없습니다.
+영어 카드명 아래에 한글 이름을 함께 표시하며 두 언어 모두 검색할 수 있습니다. 정렬은 기존 영어 이름 기준을 유지합니다. 카드 ID별 한글 이름은 프로젝트 루트의 `card-names-ko.json`에서 관리합니다. [RoyaleAPI 공개 한국어 번역 데이터](https://github.com/RoyaleAPI/cr-api-data/blob/master/docs/json/cards_i18n.json)를 기본으로 최신 카드명을 보완했으며, 화면에서 외부 번역 서비스를 호출하지 않습니다. 새 카드의 이름이 없으면 `번역 미등록`으로 표시하므로 해당 파일에 이름을 추가하세요. 기존 `cards.json`을 다시 수집할 필요는 없습니다.
 
 `cards.json`은 Git에 포함됩니다. 플레이어 정보가 공개 저장소에 올라갈 수 있으므로 공유할 때 주의하세요. `.env`가 이미 Git에 추적된 경우 `.gitignore`만으로는 보호되지 않으므로 추적 여부를 확인하세요. 이 프로젝트는 Supercell과 제휴하지 않았습니다.
 
