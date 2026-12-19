@@ -183,7 +183,7 @@ function render() {
       ? '게임 내 현재 레벨'
       : '알 수 없는 등급이므로 게임 내 레벨로 변환할 수 없습니다.';
     level.append(levelValue);
-    cell(row, number(card.elixirCost), '엘릭서');
+    cell(row, number(card.elixirCost), '엘릭서').className = 'elixir-value';
     const masteryLevel = card.mastery?.level;
     const mastery = cell(row, '', '마스터리 레벨');
     if (Number.isInteger(masteryLevel) && masteryLevel >= 0) {

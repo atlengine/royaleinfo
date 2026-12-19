@@ -449,7 +449,7 @@ th[aria-sort] button span {
 td {
   padding: 12px 15px;
   border-bottom: 1px solid #f3f4f7;
-  font-size: calc(12px * var(--font-scale, 1));
+  font-size: calc(16px * var(--font-scale, 1));
   color: #697284;
   white-space: nowrap;
 }
@@ -536,7 +536,7 @@ tbody tr:hover {
   color: #ba9636;
 }
 .level-value {
-  font-size: calc(14px * var(--font-scale, 1));
+  font-size: calc(16px * var(--font-scale, 1));
   font-weight: 700;
   color: #515b70;
 }
@@ -949,6 +949,12 @@ tbody tr:hover {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .mobile-card-detail .level-value {
+    font-size: calc(16px * var(--font-scale, 1));
+  }
+  .mobile-card-detail dd.elixir-value {
+    font-size: calc(16px * var(--font-scale, 1));
   }
   .table-footer {
     padding: 14px 18px;
