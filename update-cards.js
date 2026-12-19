@@ -3,6 +3,7 @@ const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'cards.json');
 const ENV_FILE = path.join(__dirname, '.env');
+const API_BASE_URL = 'https://proxy.royaleapi.dev/v1';
 // Some mastery badges use internal card names rather than the displayed names.
 const masteryNames = {
   26000001: 'Archer',
@@ -105,12 +106,12 @@ async function updateCards(tag, token, options = {}) {
 
   const request = options.fetch || fetch;
   const response = await request(
-    `https://api.clashroyale.com/v1/players/${encodeURIComponent(`#${normalizedTag}`)}`,
+    `${API_BASE_URL}/players/${encodeURIComponent(`#${normalizedTag}`)}`,
     { headers: { Authorization: `Bearer ${token.trim()}`, Accept: 'application/json' } }
   );
   if (!response.ok) {
     const reasons = {
-      403: 'API 토큰 또는 허용된 IP 주소를 확인하세요.',
+      403: 'API 토큰 또는 RoyaleAPI proxy 허용 IP 설정을 확인하세요.',
       404: '플레이어 태그를 찾을 수 없습니다.',
       429: '요청이 너무 많습니다. 잠시 후 다시 시도하세요.'
     };

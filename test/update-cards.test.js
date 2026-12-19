@@ -13,7 +13,7 @@ test('플레이어 태그를 인코딩하고 카드 원본을 저장한다', asy
   const result = await updateCards(' #2pp ', ' secret ', {
     file,
     fetch: async (url, options) => {
-      assert.equal(url, 'https://api.clashroyale.com/v1/players/%232PP');
+      assert.equal(url, 'https://proxy.royaleapi.dev/v1/players/%232PP');
       assert.equal(options.headers.Authorization, 'Bearer secret');
       return { ok: true, json: async () => player };
     }

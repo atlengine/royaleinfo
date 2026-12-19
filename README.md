@@ -4,7 +4,7 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
 
 ## 시작하기
 
-1. [Clash Royale Developer Portal](https://developer.clashroyale.com/)에서 API 키를 발급받습니다. 키에 등록한 IP 주소와 수집 실행 환경의 공인 IP 주소가 일치해야 합니다. GitHub-hosted Actions는 실행할 때마다 IP가 달라질 수 있으므로 API 키의 IP 허용 설정에 유의하세요.
+1. [Clash Royale Developer Portal](https://developer.clashroyale.com/)에서 API 키를 발급받습니다. 이 프로젝트는 공식 API를 [RoyaleAPI proxy](https://github.com/RoyaleAPI/cr-api-docs/blob/master/docs/proxy.md)로 요청하므로, API 키의 허용 IP에 `45.79.218.79`를 등록해야 합니다.
 2. 프로젝트 루트의 `.env` 파일에 API 키를 입력합니다. 파일이 없다면 아래 내용으로 만드세요. `.env`는 Git에서 제외됩니다.
 
    ```dotenv
@@ -37,7 +37,7 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
 
 저장소의 **Settings → Secrets and variables → Actions**에서 `CLASH_ROYALE_API_TOKEN`이라는 이름의 Repository secret을 만들고 API 키를 저장하세요. GitHub의 **Actions → Update cards → Run workflow**에서 실행하면 `cards.json`에 등록된 모든 플레이어를 갱신하고 변경 사항을 현재 선택한 브랜치에 커밋합니다.
 
-워크플로는 GitHub-hosted runner를 사용하므로 Secret 설정만으로 API의 IP 제한이 해결되지는 않습니다. API 키가 runner의 IP를 허용하지 않으면 `403`으로 실패할 수 있습니다. 이 경우 Clash Royale Developer Portal의 IP 설정을 확인하세요. 워크플로는 API 키를 로그에 출력하지 않습니다.
+로컬과 GitHub Actions 모두 `proxy.royaleapi.dev`를 통해 요청합니다. 따라서 GitHub-hosted runner의 IP 대신 API 키의 허용 IP에 `45.79.218.79`가 등록되어 있어야 합니다. API 키는 RoyaleAPI proxy로 전달되므로 이 프록시를 신뢰하는 경우에만 사용하세요. 워크플로는 API 키를 로그에 출력하지 않습니다.
 
 플레이어 응답의 **보유 카드와 타워 카드**(`cards`, `supportCards`)를 표시합니다. 열 제목을 클릭하면 오름차순/내림차순으로 정렬할 수 있고 카드 이름·등급·최소 레벨로 동시에 필터링할 수 있습니다. 최소 레벨은 해당 레벨을 포함하며 게임 내 기준으로 판정합니다. 플레이어를 바꾸면 검색과 필터가 초기화됩니다. 레벨은 **게임 내 현재 레벨**로 표시하고 정렬합니다. API 레벨에 일반 +0, 희귀 +2, 영웅 +5, 전설 +8, 챔피언 +10을 적용합니다. 예를 들어 영웅 카드의 API 레벨 `5`는 화면에서 `10`으로 표시됩니다. `cards.json`의 API 원본 값은 변경하지 않습니다. API가 제공하지 않는 값이나 변환할 수 없는 등급의 레벨은 `—`로 표시하며, 최소 레벨 필터가 적용되면 레벨을 확인할 수 없는 카드는 제외합니다.
 
