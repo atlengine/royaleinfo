@@ -994,11 +994,8 @@ tbody tr:hover {
     font-size: 13px;
     overflow-wrap: anywhere;
   }
-  .mobile-card-detail:nth-child(2) {
-    grid-column: 1 / -1;
-  }
   .mobile-card-detail:nth-child(2) dd {
-    font-size: 14px;
+    font-size: 12px;
   }
   .table-footer {
     padding: 14px 18px;
