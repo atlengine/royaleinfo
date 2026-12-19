@@ -47,6 +47,16 @@ function requiredCopies(card) {
   return upgradeCounts[card.rarity][card.level - 1] ?? null;
 }
 
+function isMaxed(card) {
+  return Number.isInteger(card.level) && card.level > 0 && card.level === card.maxLevel;
+}
+
+function upgradeProgress(card, required = requiredCopies(card)) {
+  return required > 0 && typeof card.count === 'number' && Number.isFinite(card.count) && card.count >= 0
+    ? card.count / required
+    : null;
+}
+
 function cell(row, value, label) {
   const td = document.createElement('td');
   td.textContent = value;
@@ -90,6 +100,40 @@ function mobileCard(row) {
   return card;
 }
 
+function compareCards(a, b) {
+  let aValue = a[sortKey];
+  let bValue = b[sortKey];
+  if (sortKey === 'rarity') {
+    aValue = rarityOrder[aValue] ?? 99;
+    bValue = rarityOrder[bValue] ?? 99;
+  }
+  if (sortKey === 'masteryLevel') {
+    aValue = a.mastery?.level;
+    bValue = b.mastery?.level;
+  }
+  if (sortKey === 'level') {
+    aValue = gameLevel(a, 'level');
+    bValue = gameLevel(b, 'level');
+  }
+  if (aValue == null && bValue != null) return 1;
+  if (aValue != null && bValue == null) return -1;
+  if (aValue != null && bValue != null) {
+    const comparison = typeof aValue === 'number' && typeof bValue === 'number'
+      ? aValue - bValue
+      : String(aValue).localeCompare(String(bValue), 'ko', { sensitivity: 'base', numeric: true });
+    if (comparison) return comparison * sortDirection;
+  }
+  const aMaxed = isMaxed(a);
+  const bMaxed = isMaxed(b);
+  if (aMaxed !== bMaxed) return aMaxed ? -1 : 1;
+  if (aMaxed) return 0;
+  const aProgress = upgradeProgress(a);
+  const bProgress = upgradeProgress(b);
+  if (aProgress == null && bProgress != null) return 1;
+  if (aProgress != null && bProgress == null) return -1;
+  return aProgress != null && bProgress != null ? (aProgress - bProgress) * sortDirection : 0;
+}
+
 function render() {
   const query = search.value.trim().toLocaleLowerCase();
   const minimumLevel = Number(minLevelFilter.value);
@@ -99,29 +143,7 @@ function render() {
       (!filter.value || card.rarity === filter.value) &&
       (!minimumLevel || (level != null && level >= minimumLevel));
   });
-  visible.sort((a, b) => {
-    let aValue = a[sortKey];
-    let bValue = b[sortKey];
-    if (sortKey === 'rarity') {
-      aValue = rarityOrder[aValue] ?? 99;
-      bValue = rarityOrder[bValue] ?? 99;
-    }
-    if (sortKey === 'masteryLevel') {
-      aValue = a.mastery?.level;
-      bValue = b.mastery?.level;
-    }
-    if (sortKey === 'level') {
-      aValue = gameLevel(a, 'level');
-      bValue = gameLevel(b, 'level');
-    }
-    if (aValue == null && bValue == null) return 0;
-    if (aValue == null) return 1;
-    if (bValue == null) return -1;
-    const comparison = typeof aValue === 'number' && typeof bValue === 'number'
-      ? aValue - bValue
-      : String(aValue).localeCompare(String(bValue), 'ko', { sensitivity: 'base', numeric: true });
-    return comparison * sortDirection;
-  });
+  visible.sort(compareCards);
 
   rows.replaceChildren();
   mobileRows.replaceChildren();
@@ -143,11 +165,10 @@ function render() {
       icon.className = 'card-placeholder';
       icon.textContent = '✦';
     }
-    const maxed = Number.isInteger(card.level) && card.level > 0 && card.level === card.maxLevel;
+    const maxed = isMaxed(card);
     const required = requiredCopies(card);
-    const percentage = required > 0 && typeof card.count === 'number' && Number.isFinite(card.count) && card.count >= 0
-      ? ` (${percentageFormatter.format(card.count / required)})`
-      : '';
+    const progress = upgradeProgress(card, required);
+    const percentage = progress != null ? ` (${percentageFormatter.format(progress)})` : '';
     const quantityText = maxed
       ? `${number(card.count)} · MAX`
       : `${number(card.count)} / ${number(required)}${percentage}`;
