@@ -1,0 +1,260 @@
+const rows = document.querySelector('#card-rows');
+const empty = document.querySelector('#empty-state');
+const search = document.querySelector('#search');
+const filter = document.querySelector('#rarity-filter');
+const minLevelFilter = document.querySelector('#min-level-filter');
+const playerSelect = document.querySelector('#player-select');
+const rarityNames = { common: '일반', rare: '희귀', epic: '영웅', legendary: '전설', champion: '챔피언' };
+const rarityOrder = { common: 0, rare: 1, epic: 2, legendary: 3, champion: 4 };
+const levelOffsets = { common: 0, rare: 2, epic: 5, legendary: 8, champion: 10 };
+const percentageFormatter = new Intl.NumberFormat('ko-KR', { style: 'percent', maximumFractionDigits: 0 });
+// Copies needed for the next upgrade, indexed by API level minus one.
+// https://supercell.com/en/games/clashroyale/blog/news/coming-in-the-next-update/
+const upgradeCounts = {
+  common: [2, 4, 10, 20, 50, 100, 200, 400, 800, 1000, 1500, 2500, 3500, 5500, 7500],
+  rare: [2, 4, 10, 20, 50, 100, 200, 300, 400, 550, 750, 1000, 1400],
+  epic: [2, 4, 10, 20, 30, 50, 70, 100, 130, 180],
+  legendary: [2, 4, 6, 9, 12, 14, 20],
+  champion: [2, 5, 8, 11, 15]
+};
+let cards = [];
+let sortKey = 'name';
+let sortDirection = 1;
+let hasData = false;
+let players = [];
+let koreanNames = {};
+
+function text(selector, value) {
+  document.querySelector(selector).textContent = value;
+}
+
+function number(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('ko-KR') : '—';
+}
+
+function gameLevel(card, field) {
+  const value = card[field];
+  if (!Object.hasOwn(levelOffsets, card.rarity) || typeof value !== 'number' || !Number.isFinite(value)) return null;
+  return value + levelOffsets[card.rarity];
+}
+
+function requiredCopies(card) {
+  if (!Object.hasOwn(upgradeCounts, card.rarity) || !Number.isInteger(card.level) || card.level < 1) return null;
+  return upgradeCounts[card.rarity][card.level - 1] ?? null;
+}
+
+function cell(row, value) {
+  const td = document.createElement('td');
+  td.textContent = value;
+  row.append(td);
+  return td;
+}
+
+function render() {
+  const query = search.value.trim().toLocaleLowerCase();
+  const minimumLevel = Number(minLevelFilter.value);
+  const visible = cards.filter((card) => {
+    const level = gameLevel(card, 'level');
+    return [card.name || '', koreanNames[card.id] || ''].some((name) => String(name).toLocaleLowerCase().includes(query)) &&
+      (!filter.value || card.rarity === filter.value) &&
+      (!minimumLevel || (level != null && level >= minimumLevel));
+  });
+  visible.sort((a, b) => {
+    let aValue = a[sortKey];
+    let bValue = b[sortKey];
+    if (sortKey === 'rarity') {
+      aValue = rarityOrder[aValue] ?? 99;
+      bValue = rarityOrder[bValue] ?? 99;
+    }
+    if (sortKey === 'masteryLevel') {
+      aValue = a.mastery?.level;
+      bValue = b.mastery?.level;
+    }
+    if (sortKey === 'level') {
+      aValue = gameLevel(a, 'level');
+      bValue = gameLevel(b, 'level');
+    }
+    if (aValue == null && bValue == null) return 0;
+    if (aValue == null) return 1;
+    if (bValue == null) return -1;
+    const comparison = typeof aValue === 'number' && typeof bValue === 'number'
+      ? aValue - bValue
+      : String(aValue).localeCompare(String(bValue), 'ko', { sensitivity: 'base', numeric: true });
+    return comparison * sortDirection;
+  });
+
+  rows.replaceChildren();
+  for (const card of visible) {
+    const row = document.createElement('tr');
+    const nameCell = cell(row, '');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'card-cell';
+    const iconUrl = card.iconUrls && card.iconUrls.medium;
+    let icon;
+    if (typeof iconUrl === 'string' && /^https:\/\//i.test(iconUrl)) {
+      icon = document.createElement('img');
+      icon.className = 'card-image';
+      icon.src = iconUrl;
+      icon.alt = '';
+      icon.loading = 'lazy';
+    } else {
+      icon = document.createElement('span');
+      icon.className = 'card-placeholder';
+      icon.textContent = '✦';
+    }
+    const title = document.createElement('div');
+    title.className = 'card-name';
+    title.textContent = card.name || '이름 없음';
+    const koreanTitle = document.createElement('div');
+    koreanTitle.className = 'card-name-ko';
+    koreanTitle.lang = 'ko';
+    koreanTitle.textContent = koreanNames[card.id] || '번역 미등록';
+    const names = document.createElement('div');
+    names.append(title, koreanTitle);
+    wrapper.append(icon, names);
+    nameCell.append(wrapper);
+    const rarity = document.createElement('span');
+    rarity.className = `rarity rarity-${Object.hasOwn(rarityNames, card.rarity) ? card.rarity : 'unknown'}`;
+    rarity.textContent = rarityNames[card.rarity] || card.rarity || '—';
+    cell(row, '').append(rarity);
+    const level = cell(row, '');
+    const levelValue = document.createElement('span');
+    levelValue.className = 'level-value';
+    levelValue.textContent = number(gameLevel(card, 'level'));
+    level.title = Object.hasOwn(levelOffsets, card.rarity)
+      ? '게임 내 현재 레벨'
+      : '알 수 없는 등급이므로 게임 내 레벨로 변환할 수 없습니다.';
+    level.append(levelValue);
+    const maxed = Number.isInteger(card.level) && card.level > 0 && card.level === card.maxLevel;
+    const required = requiredCopies(card);
+    const percentage = required > 0 && typeof card.count === 'number' && Number.isFinite(card.count) && card.count >= 0
+      ? ` (${percentageFormatter.format(card.count / required)})`
+      : '';
+    const quantity = cell(row, maxed ? `${number(card.count)} · MAX` : `${number(card.count)} / ${number(required)}${percentage}`);
+    quantity.className = 'quantity';
+    quantity.title = maxed
+      ? '최대 레벨 카드'
+      : required == null ? '다음 레벨 강화에 필요한 수량을 확인할 수 없습니다.' : '보유 장수 / 다음 레벨 강화에 필요한 장수 (골드 제외)';
+    if (maxed || (required != null && typeof card.count === 'number' && card.count >= required)) {
+      quantity.classList.add('quantity-ready');
+    }
+    cell(row, number(card.elixirCost));
+    const masteryLevel = card.mastery?.level;
+    const mastery = cell(row, '');
+    if (Number.isInteger(masteryLevel) && masteryLevel >= 0) {
+      const blocks = document.createElement('div');
+      blocks.className = 'mastery-blocks';
+      blocks.dataset.level = String(masteryLevel);
+      blocks.setAttribute('role', 'img');
+      blocks.setAttribute('aria-label', `마스터리 레벨 ${masteryLevel}, 7칸 중 ${Math.min(masteryLevel, 7)}칸 완료`);
+      blocks.title = `마스터리 레벨 ${masteryLevel}`;
+      for (let index = 0; index < 7; index++) {
+        const block = document.createElement('span');
+        block.className = `mastery-block${index < masteryLevel ? ' is-filled' : ''}`;
+        block.setAttribute('aria-hidden', 'true');
+        blocks.append(block);
+      }
+      mastery.append(blocks);
+    } else {
+      mastery.textContent = '—';
+      mastery.title = '수집된 마스터리 배지가 없습니다. 데이터를 갱신해 주세요. 배지가 없는 경우 레벨을 추정하지 않습니다.';
+    }
+    cell(row, number(card.starLevel));
+    rows.append(row);
+  }
+  text('#card-count', number(cards.length));
+  text('#result-count', `총 ${number(visible.length)}장의 카드${visible.length !== cards.length ? ` / ${number(cards.length)}장` : ''}`);
+  empty.hidden = visible.length > 0;
+  if (hasData && visible.length === 0) {
+    empty.querySelector('strong').textContent = cards.length ? '검색 결과가 없어요' : '보유 카드가 없어요';
+    empty.querySelector('p').textContent = cards.length ? '검색어나 등급·최소 레벨 필터를 변경해 보세요.' : 'API에서 반환된 카드가 없습니다.';
+    empty.querySelector('code').hidden = true;
+  }
+}
+
+function showPlayer(data) {
+  hasData = true;
+  cards = data.cards;
+  search.value = '';
+  filter.replaceChildren(new Option('모든 등급', ''));
+  minLevelFilter.replaceChildren(new Option('모든 레벨', ''));
+  const highestLevel = Math.max(1, ...cards.flatMap((card) =>
+    [gameLevel(card, 'level'), gameLevel(card, 'maxLevel')].filter((level) => Number.isInteger(level) && level > 0)
+  ));
+  for (let level = 1; level <= highestLevel; level++) {
+    minLevelFilter.add(new Option(`${level}레벨 이상`, String(level)));
+  }
+  text('#player-name', data.player.name || '이름 없음');
+  text('#player-tag', data.player.tag || '# —');
+  text('#player-clan', data.player.clan?.name || '클랜 없음');
+  text('#trophies', number(data.player.trophies));
+  text('#king-level', number(data.player.expLevel));
+  text('#total-cards', number(cards.length));
+  const rarities = [...new Set(cards.map((card) => card.rarity).filter(Boolean))];
+  text('#rarity-count', number(rarities.length));
+  text('#mastery-count', number(cards.filter((card) => card.mastery?.level != null).length));
+  const date = new Date(data.updatedAt);
+  text('#updated-at', Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }).format(date));
+  rarities.sort((a, b) => (rarityOrder[a] ?? 99) - (rarityOrder[b] ?? 99) || a.localeCompare(b));
+  for (const rarity of rarities) {
+    const option = document.createElement('option');
+    option.value = rarity;
+    option.textContent = rarityNames[rarity] || rarity;
+    filter.append(option);
+  }
+  render();
+}
+
+async function loadCards() {
+  try {
+    const [response, namesResponse] = await Promise.all([
+      fetch('/cards.json', { cache: 'no-store' }),
+      fetch('/card-names-ko.json', { cache: 'no-store' })
+    ]);
+    if (response.status === 404) return;
+    if (!response.ok) throw new Error(`데이터 요청 실패 (${response.status})`);
+    if (!namesResponse.ok) throw new Error(`한글 카드명 요청 실패 (${namesResponse.status})`);
+    koreanNames = await namesResponse.json();
+    if (!koreanNames || typeof koreanNames !== 'object' || Array.isArray(koreanNames) ||
+      Object.values(koreanNames).some((name) => typeof name !== 'string' || !name.trim())) {
+      throw new Error('한글 카드명 데이터 형식이 올바르지 않습니다.');
+    }
+    const data = await response.json();
+    const isPlayerData = (entry) => entry && entry.player && typeof entry.player.name === 'string' &&
+      typeof entry.player.tag === 'string' && Array.isArray(entry.cards);
+    players = isPlayerData(data) ? [data] : data?.players;
+    if (!Array.isArray(players) || !players.every(isPlayerData)) throw new Error('카드 데이터 형식이 올바르지 않습니다.');
+    if (!players.length) return;
+    playerSelect.replaceChildren();
+    players.forEach((entry, index) => {
+      playerSelect.add(new Option(`${entry.player.name} (${entry.player.tag})`, String(index)));
+    });
+    playerSelect.disabled = false;
+    showPlayer(players[0]);
+  } catch (error) {
+    console.error('카드 데이터를 불러오지 못했습니다:', error);
+    empty.querySelector('strong').textContent = '카드 데이터를 불러오지 못했어요';
+    empty.querySelector('p').textContent = `${error.message} 서버와 cards.json 파일을 확인하세요.`;
+    empty.querySelector('code').hidden = true;
+  }
+}
+
+playerSelect.addEventListener('change', () => showPlayer(players[Number(playerSelect.value)]));
+search.addEventListener('input', render);
+filter.addEventListener('change', render);
+minLevelFilter.addEventListener('change', render);
+document.querySelectorAll('th[data-sort]').forEach((header) => {
+  header.querySelector('button').addEventListener('click', () => {
+    const key = header.dataset.sort;
+    sortDirection = sortKey === key ? -sortDirection : 1;
+    sortKey = key;
+    document.querySelectorAll('th[data-sort]').forEach((other) => {
+      other.removeAttribute('aria-sort');
+      other.querySelector('button span').textContent = '↕';
+    });
+    header.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+    header.querySelector('button span').textContent = sortDirection === 1 ? '↑' : '↓';
+    render();
+  });
+});
+loadCards();

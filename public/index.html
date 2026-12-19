@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Royaleinfo — 내 카드 컬렉션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    .player-picker { display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; }
+    .player-picker label { color: #788093; font-size: 12px; font-weight: 700; }
+    .player-picker select { max-width: 100%; padding: 10px 32px 10px 12px; border: 1px solid #e8eaf1; border-radius: 8px; background: #fff; color: #343c50; font: inherit; font-size: 12px; }
+    .player-picker select:focus-visible { outline: 2px solid #8277dd; outline-offset: 2px; }
+  </style>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Royaleinfo 홈">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 8 4 3 5-6 5 6 4-3-2 10H5L3 8Z" fill="currentColor"/><path d="M7 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>royale<span class="brand-accent">info</span><small>PLAYER INSIGHTS</small></span>
+      </a>
+      <div class="topbar-right"><span class="live-dot"></span> CLASH ROYALE <span class="topbar-divider"></span> <span class="topbar-label">CARD COLLECTION</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><span>OVERVIEW</span><span class="crumb-slash">/</span><strong>CARDS</strong></div>
+    <section class="page-heading">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</div>
+        <h1>카드 컬렉션<span class="heading-dot">.</span></h1>
+        <p>나의 모든 카드를 한눈에 확인하고 관리하세요.</p>
+      </div>
+      <div class="heading-badge"><span>✦</span><div><b>KNOW YOUR DECK</b><small>EVERY CARD COUNTS</small></div></div>
+    </section>
+
+    <div class="player-picker">
+      <label for="player-select">플레이어 선택</label>
+      <select id="player-select" disabled><option value="">등록된 플레이어 없음</option></select>
+    </div>
+    <section class="profile-card" aria-label="플레이어 정보">
+      <div class="profile-main">
+        <div class="avatar"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 39 9v12c0 10-6 17-15 22C15 38 9 31 9 21V9L24 4Z" fill="#d7a93e" stroke="#f8d77f" stroke-width="2"/><path d="m14 18 5 3 5-7 5 7 5-3-2 10H16l-2-10Z" fill="#fff3c8"/><path d="M18 31h12" stroke="#fff3c8" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><div class="profile-caption">PLAYER PROFILE <span class="profile-status">●</span></div><h2 id="player-name">플레이어를 불러오세요</h2><div class="profile-meta"><span id="player-tag"># —</span><span class="meta-dot">·</span><span id="player-clan">클랜 정보 없음</span></div></div>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat"><span class="stat-icon trophy">♛</span><div><small>트로피</small><strong id="trophies">—</strong></div></div>
+        <div class="stat-divider"></div>
+        <div class="profile-stat"><span class="stat-icon level">✦</span><div><small>경험치 레벨</small><strong id="king-level">—</strong></div></div>
+      </div>
+      <div class="profile-decoration" aria-hidden="true">♛</div>
+    </section>
+
+    <section class="overview" aria-label="컬렉션 요약">
+      <article class="summary-card"><div class="summary-icon purple">▦</div><div><span>보유 카드</span><strong><span id="total-cards">—</span><small> 장</small></strong></div><span class="summary-number">01</span></article>
+      <article class="summary-card"><div class="summary-icon blue">✧</div><div><span>카드 종류</span><strong><span id="rarity-count">—</span><small> 등급</small></strong></div><span class="summary-number">02</span></article>
+      <article class="summary-card"><div class="summary-icon amber">✦</div><div><span>마스터리 확인 카드</span><strong><span id="mastery-count">—</span><small> 장</small></strong></div><span class="summary-number">03</span></article>
+      <article class="summary-card"><div class="summary-icon green">◷</div><div><span>마지막 업데이트</span><strong class="updated" id="updated-at">—</strong></div><span class="summary-number">04</span></article>
+    </section>
+
+    <section class="collection">
+      <div class="collection-head">
+        <div><div class="section-kicker">THE COMPLETE LIST</div><h2>내 카드 <span id="card-count" class="count-pill">0</span></h2><p>카드의 상세 정보를 살펴보세요.</p></div>
+        <div class="controls">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="한글 / 영어 이름 검색" aria-label="카드 이름 검색"></label>
+          <label class="select-wrap"><span class="sr-only">희귀도 필터</span><select id="rarity-filter"><option value="">모든 등급</option></select></label>
+          <label class="select-wrap"><span class="sr-only">최소 레벨 필터</span><select id="min-level-filter"><option value="">모든 레벨</option></select></label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col" data-sort="name" aria-sort="ascending"><button>카드 <span>↑</span></button></th>
+            <th scope="col" data-sort="rarity"><button>등급 <span>↕</span></button></th>
+            <th scope="col" data-sort="level"><button>레벨 <span>↕</span></button></th>
+            <th scope="col" data-sort="count"><button>보유 수량 <span>↕</span></button></th>
+            <th scope="col" data-sort="elixirCost"><button>엘릭서 <span>↕</span></button></th>
+            <th scope="col" data-sort="masteryLevel"><button>마스터리 레벨 <span>↕</span></button></th>
+            <th scope="col" data-sort="starLevel"><button>스타 레벨 <span>↕</span></button></th>
+          </tr></thead>
+          <tbody id="card-rows"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state" role="status"><div class="empty-icon">♧</div><strong>아직 불러온 카드가 없어요</strong><p>터미널에서 카드 수집 명령을 실행하면<br>여기에 컬렉션이 표시됩니다.</p><code>npm run update -- '#플레이어태그'</code></div>
+      </div>
+      <div class="table-footer"><span id="result-count">총 0장의 카드</span><span><span class="footer-dot"></span> OFFICIAL API DATA</span></div>
+    </section>
+    <div class="below-note"><span>ⓘ</span> 레벨과 최소 레벨 필터는 게임 내 기준입니다. 보유 수량은 보유 장수 / 다음 레벨 강화에 필요한 장수 (충족률)이며, 100% 이상은 초록색으로 표시합니다. 최대 레벨은 MAX로 표시합니다.</div>
+    <div class="below-note"><span>ⓘ</span> 마스터리는 레벨별 색상과 7칸으로 표시합니다. 마우스를 올리면 정확한 레벨을 확인할 수 있습니다. 레벨 7 이상은 모든 칸이 채워집니다. 배지가 없는 카드는 —로 표시합니다.</div>
+  </main>
+  <footer class="site-footer"><span><b>royal<span>info</span></b> <i> / </i> YOUR COLLECTION, AT A GLANCE.</span><span>Not affiliated with Supercell. · Data from Clash Royale API</span></footer>
+</body>
+</html>

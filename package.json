@@ -1,0 +1,14 @@
+{
+  "name": "royaleinfo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clash Royale player card collection dashboard",
+  "scripts": {
+    "start": "node server.js",
+    "update": "node update-cards.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
