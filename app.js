@@ -208,8 +208,8 @@ function showPlayer(data) {
 async function loadCards() {
   try {
     const [response, namesResponse] = await Promise.all([
-      fetch('/cards.json', { cache: 'no-store' }),
-      fetch('/card-names-ko.json', { cache: 'no-store' })
+      fetch('./cards.json', { cache: 'no-store' }),
+      fetch('./card-names-ko.json', { cache: 'no-store' })
     ]);
     if (response.status === 404) return;
     if (!response.ok) throw new Error(`데이터 요청 실패 (${response.status})`);
