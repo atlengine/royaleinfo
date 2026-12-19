@@ -921,24 +921,27 @@ tbody tr:hover {
   }
   .mobile-card-details {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
     margin: 12px 0 0;
   }
   .mobile-card-detail {
     min-width: 0;
   }
   .mobile-card-detail dt {
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     color: #969eae;
-    font-size: calc(10px * var(--font-scale, 1));
+    font-size: calc(8px * var(--font-scale, 1));
+    white-space: nowrap;
   }
   .mobile-card-detail dd {
     min-width: 0;
     margin: 0;
     color: #515b70;
-    font-size: calc(15px * var(--font-scale, 1));
-    overflow-wrap: anywhere;
+    font-size: calc(11px * var(--font-scale, 1));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .table-footer {
     padding: 14px 18px;

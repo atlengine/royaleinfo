@@ -68,11 +68,18 @@ function mobileCard(row) {
 
   const details = document.createElement('dl');
   details.className = 'mobile-card-details';
+  const compactLabels = {
+    '레벨': 'Lv',
+    '보유 수량': 'Ct',
+    '엘릭서': 'El',
+    '마스터리 레벨': 'Ms'
+  };
   for (const source of Array.from(row.cells).slice(2, 6)) {
     const detail = document.createElement('div');
     detail.className = 'mobile-card-detail';
     const label = document.createElement('dt');
-    label.textContent = source.dataset.label;
+    label.textContent = compactLabels[source.dataset.label] || source.dataset.label;
+    label.title = source.dataset.label;
     const value = document.createElement('dd');
     value.className = source.className;
     value.title = source.title;
