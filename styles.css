@@ -1,5 +1,5 @@
 :root {
-  --font-scale: 1;
+  --font-scale: 1.2;
   font-family: "DM Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #20283d;
   background: #f6f7fb;
@@ -525,6 +525,7 @@ tbody tr:hover {
   color: #ba9636;
 }
 .level-value {
+  font-size: calc(14px * var(--font-scale, 1));
   font-weight: 700;
   color: #515b70;
 }
@@ -795,6 +796,7 @@ tbody tr:hover {
   --mastery-color: #312e81;
 }
 .quantity {
+  font-size: calc(14px * var(--font-scale, 1));
   font-variant-numeric: tabular-nums;
 }
 .quantity-ready {
@@ -806,8 +808,9 @@ tbody tr:hover {
   display: none;
 }
 @media (max-width: 600px) {
-  :root {
-    --font-scale: 1.2;
+  .player-picker select {
+    min-width: 0;
+    flex: 1;
   }
   .search,
   .select-wrap {
@@ -934,11 +937,8 @@ tbody tr:hover {
     min-width: 0;
     margin: 0;
     color: #515b70;
-    font-size: calc(13px * var(--font-scale, 1));
+    font-size: calc(15px * var(--font-scale, 1));
     overflow-wrap: anywhere;
-  }
-  .mobile-card-detail:nth-child(2) dd {
-    font-size: calc(12px * var(--font-scale, 1));
   }
   .table-footer {
     padding: 14px 18px;
