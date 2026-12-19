@@ -22,8 +22,8 @@ const upgradeCounts = {
   champion: [2, 5, 8, 11, 15]
 };
 let cards = [];
-let sortKey = 'name';
-let sortDirection = 1;
+let sortKey = 'level';
+let sortDirection = -1;
 let hasData = false;
 let players = [];
 let koreanNames = {};
