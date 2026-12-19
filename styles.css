@@ -464,6 +464,9 @@ tbody tr:hover {
   align-items: center;
   gap: 12px;
 }
+.card-cell > div {
+  min-width: 0;
+}
 .card-image {
   width: 39px;
   height: 48px;
@@ -487,8 +490,16 @@ tbody tr:hover {
 .card-name-ko {
   margin-top: 5px;
   color: #858d9f;
-  font-size: calc(11px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 400;
+}
+.card-quantity {
+  margin-top: 4px;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .card-id {
   font-size: calc(10px * var(--font-scale, 1));
@@ -795,10 +806,6 @@ tbody tr:hover {
 .mastery-blocks[data-level="10"] {
   --mastery-color: #312e81;
 }
-.quantity {
-  font-size: calc(14px * var(--font-scale, 1));
-  font-variant-numeric: tabular-nums;
-}
 .quantity-ready {
   color: #389674;
   font-weight: 700;
@@ -921,7 +928,7 @@ tbody tr:hover {
   }
   .mobile-card-details {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     margin: 12px 0 0;
   }

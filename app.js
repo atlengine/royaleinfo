@@ -69,12 +69,11 @@ function mobileCard(row) {
   const details = document.createElement('dl');
   details.className = 'mobile-card-details';
   const compactLabels = {
-    '레벨': 'Lv',
-    '보유 수량': 'Ct',
-    '엘릭서': 'El',
-    '마스터리 레벨': 'Ms'
+    '레벨': 'Level',
+    '엘릭서': 'Elixir',
+    '마스터리 레벨': 'Mastery'
   };
-  for (const source of Array.from(row.cells).slice(2, 6)) {
+  for (const source of Array.from(row.cells).slice(2, 5)) {
     const detail = document.createElement('div');
     detail.className = 'mobile-card-detail';
     const label = document.createElement('dt');
@@ -144,6 +143,14 @@ function render() {
       icon.className = 'card-placeholder';
       icon.textContent = '✦';
     }
+    const maxed = Number.isInteger(card.level) && card.level > 0 && card.level === card.maxLevel;
+    const required = requiredCopies(card);
+    const percentage = required > 0 && typeof card.count === 'number' && Number.isFinite(card.count) && card.count >= 0
+      ? ` (${percentageFormatter.format(card.count / required)})`
+      : '';
+    const quantityText = maxed
+      ? `${number(card.count)} · MAX`
+      : `${number(card.count)} / ${number(required)}${percentage}`;
     const title = document.createElement('div');
     title.className = 'card-name';
     title.textContent = card.name || '이름 없음';
@@ -151,8 +158,17 @@ function render() {
     koreanTitle.className = 'card-name-ko';
     koreanTitle.lang = 'ko';
     koreanTitle.textContent = koreanNames[card.id] || '번역 미등록';
+    const quantity = document.createElement('div');
+    quantity.className = 'card-quantity';
+    quantity.textContent = quantityText;
+    quantity.title = `${quantityText} · ${maxed
+      ? '최대 레벨 카드'
+      : required == null ? '다음 레벨 강화에 필요한 수량을 확인할 수 없습니다.' : '보유 장수 / 다음 레벨 강화에 필요한 장수 (골드 제외)'}`;
+    if (maxed || (required != null && typeof card.count === 'number' && card.count >= required)) {
+      quantity.classList.add('quantity-ready');
+    }
     const names = document.createElement('div');
-    names.append(title, koreanTitle);
+    names.append(title, koreanTitle, quantity);
     wrapper.append(icon, names);
     nameCell.append(wrapper);
     const rarity = document.createElement('span');
@@ -167,19 +183,6 @@ function render() {
       ? '게임 내 현재 레벨'
       : '알 수 없는 등급이므로 게임 내 레벨로 변환할 수 없습니다.';
     level.append(levelValue);
-    const maxed = Number.isInteger(card.level) && card.level > 0 && card.level === card.maxLevel;
-    const required = requiredCopies(card);
-    const percentage = required > 0 && typeof card.count === 'number' && Number.isFinite(card.count) && card.count >= 0
-      ? ` (${percentageFormatter.format(card.count / required)})`
-      : '';
-    const quantity = cell(row, maxed ? `${number(card.count)} · MAX` : `${number(card.count)} / ${number(required)}${percentage}`, '보유 수량');
-    quantity.className = 'quantity';
-    quantity.title = maxed
-      ? '최대 레벨 카드'
-      : required == null ? '다음 레벨 강화에 필요한 수량을 확인할 수 없습니다.' : '보유 장수 / 다음 레벨 강화에 필요한 장수 (골드 제외)';
-    if (maxed || (required != null && typeof card.count === 'number' && card.count >= required)) {
-      quantity.classList.add('quantity-ready');
-    }
     cell(row, number(card.elixirCost), '엘릭서');
     const masteryLevel = card.mastery?.level;
     const mastery = cell(row, '', '마스터리 레벨');
