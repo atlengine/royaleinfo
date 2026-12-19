@@ -71,6 +71,18 @@
           <label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="한글 / 영어 이름 검색" aria-label="카드 이름 검색"></label>
           <label class="select-wrap"><span class="sr-only">희귀도 필터</span><select id="rarity-filter"><option value="">모든 등급</option></select></label>
           <label class="select-wrap"><span class="sr-only">최소 레벨 필터</span><select id="min-level-filter"><option value="">모든 레벨</option></select></label>
+          <div class="mobile-sort">
+            <label for="mobile-sort">정렬</label>
+            <select id="mobile-sort">
+              <option value="name">카드 이름</option>
+              <option value="rarity">등급</option>
+              <option value="level">레벨</option>
+              <option value="count">보유 수량</option>
+              <option value="elixirCost">엘릭서</option>
+              <option value="masteryLevel">마스터리 레벨</option>
+            </select>
+            <button id="mobile-sort-direction" type="button" aria-label="오름차순 정렬">↑</button>
+          </div>
         </div>
       </div>
       <div class="table-wrap">
@@ -86,6 +98,7 @@
           </tr></thead>
           <tbody id="card-rows"></tbody>
         </table>
+        <div id="mobile-cards" class="mobile-cards" aria-label="카드 목록"></div>
         <div class="empty-state" id="empty-state" role="status"><div class="empty-icon">♧</div><strong>아직 불러온 카드가 없어요</strong><p>터미널에서 카드 수집 명령을 실행하면<br>여기에 컬렉션이 표시됩니다.</p><code>npm run update -- '#플레이어태그'</code></div>
       </div>
       <div class="table-footer"><span id="result-count">총 0장의 카드</span><span><span class="footer-dot"></span> OFFICIAL API DATA</span></div>
