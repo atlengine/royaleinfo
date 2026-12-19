@@ -1,4 +1,5 @@
 :root {
+  --font-scale: 1;
   font-family: "DM Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #20283d;
   background: #f6f7fb;
@@ -36,7 +37,7 @@ select {
   text-decoration: none;
   color: #20283d;
   font-family: Outfit, sans-serif;
-  font-size: 23px;
+  font-size: calc(23px * var(--font-scale, 1));
   font-weight: 800;
   letter-spacing: -1px;
   line-height: 1;
@@ -60,7 +61,7 @@ select {
   display: block;
   color: #9da3b4;
   font:
-    700 8px "DM Sans",
+    700 calc(8px * var(--font-scale, 1)) "DM Sans",
     sans-serif;
   letter-spacing: 1.55px;
   margin-top: 4px;
@@ -70,7 +71,7 @@ select {
   align-items: center;
   gap: 9px;
   color: #71798b;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale, 1));
   font-weight: 700;
   letter-spacing: 1.1px;
 }
@@ -100,7 +101,8 @@ select {
   display: flex;
   gap: 11px;
   margin-top: 35px;
-  font-size: 10px;
+  margin-bottom: 20px;
+  font-size: calc(10px * var(--font-scale, 1));
   letter-spacing: 1.1px;
   font-weight: 700;
   color: #a6acba;
@@ -111,69 +113,16 @@ select {
 .crumb-slash {
   color: #d7dae3;
 }
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin: 31px 0 28px;
-}
-.eyebrow,
 .section-kicker {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale, 1));
   letter-spacing: 1.7px;
   font-weight: 800;
   color: #8175df;
 }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.eyebrow-line {
-  width: 19px;
-  height: 2px;
-  background: #8175df;
-}
-.page-heading h1 {
-  font-size: 32px;
-  letter-spacing: -1.6px;
-  margin: 10px 0 8px;
-}
-.heading-dot {
-  color: #776be0;
-}
-.page-heading p,
 .collection-head p {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale, 1));
   color: #969dac;
   margin: 0;
-}
-.heading-badge {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: #8e96a7;
-}
-.heading-badge > span {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: #eeeefa;
-  color: #8a7de4;
-  border-radius: 10px;
-  font-size: 17px;
-}
-.heading-badge b,
-.heading-badge small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-.heading-badge small {
-  font-size: 8px;
-  color: #b1b6c3;
-  margin-top: 4px;
 }
 .profile-card {
   background: linear-gradient(112deg, #302864, #433781 65%, #594b9d);
@@ -211,7 +160,7 @@ select {
   width: 52px;
 }
 .profile-caption {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale, 1));
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #b3abe4;
@@ -221,12 +170,12 @@ select {
   margin-left: 4px;
 }
 .profile-main h2 {
-  font-size: 21px;
+  font-size: calc(21px * var(--font-scale, 1));
   margin: 7px 0 6px;
   letter-spacing: -0.4px;
 }
 .profile-meta {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   color: #c0b9e2;
 }
 .meta-dot {
@@ -250,7 +199,7 @@ select {
   height: 37px;
   background: #ffffff12;
   border-radius: 10px;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale, 1));
 }
 .trophy {
   color: #f4cd70;
@@ -263,13 +212,13 @@ select {
   display: block;
 }
 .profile-stat small {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   color: #c3bce2;
   margin-bottom: 5px;
 }
 .profile-stat strong {
   font-family: Outfit, sans-serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--font-scale, 1));
 }
 .stat-divider {
   height: 38px;
@@ -281,7 +230,7 @@ select {
   right: -5px;
   bottom: -76px;
   color: #ffffff08;
-  font-size: 220px;
+  font-size: calc(220px * var(--font-scale, 1));
   line-height: 1;
 }
 .overview {
@@ -308,7 +257,7 @@ select {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  font-size: 21px;
+  font-size: calc(21px * var(--font-scale, 1));
   font-weight: 700;
 }
 .purple {
@@ -328,30 +277,30 @@ select {
   color: #58b99a;
 }
 .summary-card span:not(.summary-number) {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   color: #969eae;
 }
 .summary-card strong {
   display: block;
   font-family: Outfit, sans-serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale, 1));
   line-height: 1.1;
   margin-top: 6px;
   color: #30384c;
 }
 .summary-card strong span:not(.summary-number) {
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale, 1));
   color: inherit;
 }
 .summary-card strong small {
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   color: #9da4b1;
   font-weight: 500;
 }
 .summary-card strong.updated {
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale, 1));
   margin-top: 9px;
 }
 .summary-number {
@@ -360,7 +309,7 @@ select {
   top: 17px;
   color: #d9dce6;
   font:
-    600 10px Outfit,
+    600 calc(10px * var(--font-scale, 1)) Outfit,
     sans-serif;
 }
 .collection {
@@ -378,11 +327,11 @@ select {
   gap: 20px;
 }
 .section-kicker {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale, 1));
   letter-spacing: 1.3px;
 }
 .collection-head h2 {
-  font-size: 20px;
+  font-size: calc(20px * var(--font-scale, 1));
   letter-spacing: -0.8px;
   margin: 7px 0;
 }
@@ -391,7 +340,7 @@ select {
   background: #efedff;
   color: #7668d9;
   font:
-    700 11px Outfit,
+    700 calc(11px * var(--font-scale, 1)) Outfit,
     sans-serif;
   border-radius: 6px;
   padding: 4px 7px;
@@ -400,7 +349,7 @@ select {
   letter-spacing: 0;
 }
 .collection-head p {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
 }
 .controls {
   display: flex;
@@ -430,7 +379,7 @@ select {
   outline: 0;
   background: transparent;
   width: 168px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   color: #333b4f;
 }
 .search input::placeholder {
@@ -446,7 +395,7 @@ select {
   background: transparent;
   color: #727b8d;
   padding: 0 12px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   min-width: 112px;
 }
 .table-wrap {
@@ -464,7 +413,7 @@ thead {
   border-bottom: 1px solid #f0f1f5;
 }
 th {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   font-weight: 600;
   color: #929aaa;
   padding: 14px 15px;
@@ -500,7 +449,7 @@ th[aria-sort] button span {
 td {
   padding: 12px 15px;
   border-bottom: 1px solid #f3f4f7;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   color: #697284;
   white-space: nowrap;
 }
@@ -528,21 +477,21 @@ tbody tr:hover {
   display: grid;
   place-items: center;
   color: #9c91df;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale, 1));
 }
 .card-name {
   font-weight: 700;
   color: #343c50;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
 }
 .card-name-ko {
   margin-top: 5px;
   color: #858d9f;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   font-weight: 400;
 }
 .card-id {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale, 1));
   color: #b0b6c2;
   margin-top: 4px;
 }
@@ -552,7 +501,7 @@ tbody tr:hover {
   background: #f1f2f6;
   color: #788093;
   padding: 5px 8px;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale, 1));
   font-weight: 700;
 }
 .rarity-common {
@@ -600,21 +549,21 @@ tbody tr:hover {
   border-radius: 14px;
   background: #f3f1fe;
   color: #9d91e9;
-  font-size: 28px;
+  font-size: calc(28px * var(--font-scale, 1));
 }
 .empty-state strong {
   display: block;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale, 1));
   color: #697284;
 }
 .empty-state p {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale, 1));
   line-height: 1.8;
   margin: 8px 0 14px;
 }
 .empty-state code {
   display: inline-block;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   color: #8074cf;
   background: #f5f3fd;
   padding: 8px 12px;
@@ -627,10 +576,10 @@ tbody tr:hover {
   border-top: 1px solid #f0f1f5;
   padding: 16px 28px;
   color: #a2a9b7;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
 }
 .table-footer span:last-child {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale, 1));
   letter-spacing: 0.8px;
   font-weight: 700;
 }
@@ -640,7 +589,7 @@ tbody tr:hover {
   margin-right: 5px;
 }
 .below-note {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale, 1));
   color: #a2a9b8;
   margin: 17px 2px 50px;
 }
@@ -656,12 +605,12 @@ tbody tr:hover {
   display: flex;
   justify-content: space-between;
   color: #b0b6c3;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale, 1));
   letter-spacing: 0.2px;
 }
 .site-footer b {
   font:
-    800 14px Outfit,
+    800 calc(14px * var(--font-scale, 1)) Outfit,
     sans-serif;
   letter-spacing: -0.5px;
   color: #858d9f;
@@ -693,9 +642,6 @@ tbody tr:hover {
     padding-right: 0;
     gap: 16px;
   }
-  .heading-badge {
-    display: none;
-  }
 }
 @media (max-width: 600px) {
   .topbar {
@@ -707,7 +653,7 @@ tbody tr:hover {
     padding-right: 20px;
   }
   .topbar-right {
-    font-size: 9px;
+    font-size: calc(9px * var(--font-scale, 1));
   }
   .topbar-label,
   .topbar-divider {
@@ -715,12 +661,6 @@ tbody tr:hover {
   }
   .breadcrumb {
     margin-top: 25px;
-  }
-  .page-heading {
-    margin: 26px 0 22px;
-  }
-  .page-heading h1 {
-    font-size: 27px;
   }
   .profile-card {
     padding: 23px;
@@ -734,7 +674,7 @@ tbody tr:hover {
     width: 44px;
   }
   .profile-main h2 {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
   }
   .profile-stats {
     margin-top: 22px;
@@ -756,14 +696,14 @@ tbody tr:hover {
   .summary-icon {
     width: 35px;
     height: 35px;
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale, 1));
   }
   .summary-card strong,
   .summary-card strong span:not(.summary-number) {
-    font-size: 19px;
+    font-size: calc(19px * var(--font-scale, 1));
   }
   .summary-card strong.updated {
-    font-size: 11px;
+    font-size: calc(11px * var(--font-scale, 1));
   }
   .summary-number {
     right: 10px;
@@ -866,6 +806,9 @@ tbody tr:hover {
   display: none;
 }
 @media (max-width: 600px) {
+  :root {
+    --font-scale: 1.2;
+  }
   .search,
   .select-wrap {
     height: 44px;
@@ -904,7 +847,7 @@ tbody tr:hover {
     border-radius: 8px;
     background: #fafbfc;
     color: #727b8d;
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
   }
   .mobile-sort label {
     flex-shrink: 0;
@@ -926,7 +869,7 @@ tbody tr:hover {
     border-radius: 6px;
     background: #efedff;
     color: #6f62d3;
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale, 1));
     font-weight: 700;
   }
   .table-wrap {
@@ -967,7 +910,7 @@ tbody tr:hover {
     flex-shrink: 0;
   }
   .mobile-card-header .card-name {
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     white-space: normal;
   }
   .mobile-card-header .card-name-ko {
@@ -985,17 +928,17 @@ tbody tr:hover {
   .mobile-card-detail dt {
     margin-bottom: 3px;
     color: #969eae;
-    font-size: 10px;
+    font-size: calc(10px * var(--font-scale, 1));
   }
   .mobile-card-detail dd {
     min-width: 0;
     margin: 0;
     color: #515b70;
-    font-size: 13px;
+    font-size: calc(13px * var(--font-scale, 1));
     overflow-wrap: anywhere;
   }
   .mobile-card-detail:nth-child(2) dd {
-    font-size: 12px;
+    font-size: calc(12px * var(--font-scale, 1));
   }
   .table-footer {
     padding: 14px 18px;
