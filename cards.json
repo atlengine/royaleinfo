@@ -1,12 +1,12 @@
 {
   "players": [
     {
-      "updatedAt": "2026-12-20T10:12:12.857Z",
+      "updatedAt": "2026-12-20T19:35:08.625Z",
       "player": {
         "name": "viollette",
         "tag": "#VC9GCY0RG",
         "expLevel": 1,
-        "trophies": 4495,
+        "trophies": 4466,
         "clan": {
           "name": "Canadian Hozers",
           "badgeId": 16000076
@@ -267,7 +267,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 29,
+          "count": 59,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
@@ -424,7 +424,7 @@
           "level": 8,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 232,
+          "count": 282,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/16-BqusVvynIgYI8_Jci3LDC-r8AI_xaIYLgXqtlmS8.png"
@@ -634,7 +634,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 5,
+          "count": 10,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
@@ -721,7 +721,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 54,
+          "count": 69,
           "elixirCost": 9,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_J2GhbkX3vswaFk1wG-dopwiHyNc_YiPhwroiKF3Mek.png"
@@ -769,7 +769,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 122,
+          "count": 162,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/KdwXcoigS2Kg-cgA7BJJIANbUJG6SNgjetRQ-MegZ08.png"
@@ -996,7 +996,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 13,
+          "count": 17,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png",
@@ -1476,7 +1476,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 12,
+          "count": 16,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
@@ -1744,12 +1744,12 @@
       ]
     },
     {
-      "updatedAt": "2026-12-20T10:12:13.276Z",
+      "updatedAt": "2026-12-20T19:35:08.991Z",
       "player": {
         "name": "나무막대",
         "tag": "#88V2CJC8",
         "expLevel": 40,
-        "trophies": 6891,
+        "trophies": 6896,
         "clan": null
       },
       "cards": [
@@ -1956,7 +1956,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/QaJyerT7f7oMyZ3Fv1glKymtLSvx7YUXisAulxl7zRI.png"
           },
           "mastery": {
-            "level": 3,
+            "level": 4,
             "maxLevel": 10
           }
         },
@@ -2567,7 +2567,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/QWDdXMKJNpv0go-HYaWQWP6p8uIOHjqn-zX7G0p3DyM.png"
           },
           "mastery": {
-            "level": 3,
+            "level": 4,
             "maxLevel": 10
           }
         },
@@ -2810,7 +2810,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 500,
+          "count": 1340,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vD24bBgK4rSq7wx5QEbuqChtPMRFviL_ep76GwQw1yA.png",
@@ -3181,7 +3181,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png"
           },
           "mastery": {
-            "level": 5,
+            "level": 6,
             "maxLevel": 10
           }
         },
