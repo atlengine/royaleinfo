@@ -1,12 +1,12 @@
 {
   "players": [
     {
-      "updatedAt": "2026-12-24T04:28:24.875Z",
+      "updatedAt": "2026-12-24T09:36:17.121Z",
       "player": {
         "name": "Woodstick",
         "tag": "#88V2CJC8",
         "expLevel": 40,
-        "trophies": 6865,
+        "trophies": 6825,
         "clan": {
           "name": "Atisys",
           "badgeId": 16000126
@@ -609,11 +609,11 @@
         {
           "name": "Electro Dragon",
           "id": 26000063,
-          "level": 5,
+          "level": 6,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 107,
+          "count": 77,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/tN9h6lnMNPCNsx0LMFmvpHgznbDZ1fBRkx-C7UfNmfY.png",
@@ -1228,11 +1228,11 @@
         {
           "name": "Skeleton Barrel",
           "id": 26000056,
-          "level": 10,
+          "level": 11,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 6966,
+          "count": 5966,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png",
@@ -1326,7 +1326,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/16-BqusVvynIgYI8_Jci3LDC-r8AI_xaIYLgXqtlmS8.png"
           },
           "mastery": {
-            "level": 2,
+            "level": 4,
             "maxLevel": 10
           }
         },
@@ -1760,7 +1760,10 @@
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vqTzGAjseQv9F5rf4tsFWeocvg0dyPw1j_nB1cmDZfI.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Goblin Demolisher",
@@ -1818,12 +1821,15 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 6,
+          "count": 8,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Goblin Drill",
@@ -1838,7 +1844,10 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/eN2TKUYbih-26yBi0xy5LVFOA0zDftgDqxxnVfdIg1o.png",
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/eN2TKUYbih-26yBi0xy5LVFOA0zDftgDqxxnVfdIg1o.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Rune Giant",
@@ -1867,7 +1876,10 @@
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/V5sJlPuo2WBRtirJ1lGEPJA4NvQ0KPwFeMrpxLX5z_8.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Phoenix",
@@ -2068,7 +2080,7 @@
       ]
     },
     {
-      "updatedAt": "2026-12-24T04:28:25.259Z",
+      "updatedAt": "2026-12-24T09:36:17.487Z",
       "player": {
         "name": "viollette",
         "tag": "#VC9GCY0RG",
