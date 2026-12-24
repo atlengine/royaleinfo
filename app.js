@@ -178,18 +178,24 @@ function compareCards(a, b) {
   return aProgress != null && bProgress != null ? (aProgress - bProgress) * sortDirection : 0;
 }
 
+function matchesMasteryFilter(card, value) {
+  const level = card.mastery?.level;
+  if (value === 'missing') return !Number.isInteger(level) || level < 0;
+  const maximum = Number(value);
+  const existingLevel = card.mastery ? level : 0;
+  return !maximum || (Number.isInteger(existingLevel) && existingLevel <= maximum);
+}
+
 function render() {
   hideImagePreview();
   const query = search.value.trim().toLocaleLowerCase();
   const minimumLevel = Number(minLevelFilter.value);
-  const minimumMastery = Number(minMasteryFilter.value);
   const visible = cards.filter((card) => {
     const level = gameLevel(card, 'level');
-    const masteryLevel = card.mastery ? card.mastery.level : 0;
     return [card.name || '', koreanNames[card.id] || ''].some((name) => String(name).toLocaleLowerCase().includes(query)) &&
       (!filter.value || card.rarity === filter.value) &&
       (!minimumLevel || (level != null && level >= minimumLevel)) &&
-      (!minimumMastery || (Number.isInteger(masteryLevel) && masteryLevel <= minimumMastery));
+      matchesMasteryFilter(card, minMasteryFilter.value);
   });
   visible.sort(compareCards);
 
@@ -295,7 +301,7 @@ function showPlayer(data) {
   search.value = '';
   filter.replaceChildren(new Option('모든 등급', ''));
   minLevelFilter.replaceChildren(new Option('모든 레벨', ''));
-  minMasteryFilter.replaceChildren(new Option('모든 마스터리', ''));
+  minMasteryFilter.replaceChildren(new Option('모든 마스터리', ''), new Option('마스터리 미획득', 'missing'));
   const highestLevel = Math.max(1, ...cards.flatMap((card) =>
     [gameLevel(card, 'level'), gameLevel(card, 'maxLevel')].filter((level) => Number.isInteger(level) && level > 0)
   ));
