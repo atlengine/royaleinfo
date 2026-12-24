@@ -4,6 +4,7 @@ const empty = document.querySelector('#empty-state');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#rarity-filter');
 const minLevelFilter = document.querySelector('#min-level-filter');
+const minMasteryFilter = document.querySelector('#min-mastery-filter');
 const playerSelect = document.querySelector('#player-select');
 const mobileSort = document.querySelector('#mobile-sort');
 const mobileSortDirection = document.querySelector('#mobile-sort-direction');
@@ -181,11 +182,14 @@ function render() {
   hideImagePreview();
   const query = search.value.trim().toLocaleLowerCase();
   const minimumLevel = Number(minLevelFilter.value);
+  const minimumMastery = Number(minMasteryFilter.value);
   const visible = cards.filter((card) => {
     const level = gameLevel(card, 'level');
+    const masteryLevel = card.mastery ? card.mastery.level : 0;
     return [card.name || '', koreanNames[card.id] || ''].some((name) => String(name).toLocaleLowerCase().includes(query)) &&
       (!filter.value || card.rarity === filter.value) &&
-      (!minimumLevel || (level != null && level >= minimumLevel));
+      (!minimumLevel || (level != null && level >= minimumLevel)) &&
+      (!minimumMastery || (Number.isInteger(masteryLevel) && masteryLevel <= minimumMastery));
   });
   visible.sort(compareCards);
 
@@ -280,7 +284,7 @@ function render() {
   empty.hidden = visible.length > 0;
   if (hasData && visible.length === 0) {
     empty.querySelector('strong').textContent = cards.length ? '검색 결과가 없어요' : '보유 카드가 없어요';
-    empty.querySelector('p').textContent = cards.length ? '검색어나 등급·최소 레벨 필터를 변경해 보세요.' : 'API에서 반환된 카드가 없습니다.';
+    empty.querySelector('p').textContent = cards.length ? '검색어나 등급·레벨·마스터리 필터를 변경해 보세요.' : 'API에서 반환된 카드가 없습니다.';
     empty.querySelector('code').hidden = true;
   }
 }
@@ -291,11 +295,18 @@ function showPlayer(data) {
   search.value = '';
   filter.replaceChildren(new Option('모든 등급', ''));
   minLevelFilter.replaceChildren(new Option('모든 레벨', ''));
+  minMasteryFilter.replaceChildren(new Option('모든 마스터리', ''));
   const highestLevel = Math.max(1, ...cards.flatMap((card) =>
     [gameLevel(card, 'level'), gameLevel(card, 'maxLevel')].filter((level) => Number.isInteger(level) && level > 0)
   ));
   for (let level = 1; level <= highestLevel; level++) {
     minLevelFilter.add(new Option(`${level}레벨 이상`, String(level)));
+  }
+  const highestMastery = Math.max(1, ...cards.flatMap((card) =>
+    [card.mastery?.level, card.mastery?.maxLevel].filter((level) => Number.isInteger(level) && level > 0)
+  ));
+  for (let level = 1; level <= highestMastery; level++) {
+    minMasteryFilter.add(new Option(`마스터리 ${level} 이하`, String(level)));
   }
   text('#player-name', data.player.name || '이름 없음');
   text('#player-tag', data.player.tag || '# —');
@@ -360,6 +371,7 @@ window.addEventListener('resize', hideImagePreview);
 search.addEventListener('input', render);
 filter.addEventListener('change', render);
 minLevelFilter.addEventListener('change', render);
+minMasteryFilter.addEventListener('change', render);
 function defaultSortDirection(key) {
   return key === 'name' ? 1 : -1;
 }

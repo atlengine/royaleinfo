@@ -5,12 +5,12 @@ export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 
 if ! command -v node >/dev/null 2>&1; then
   printf 'Node.js를 찾을 수 없습니다. Node.js 18 이상을 설치한 뒤 다시 실행하세요.\n'
-  read -r -p "Enter 키를 누르면 창을 닫을 수 있습니다."
-  exit 1
+  read -n 1 -s -r -p "아무 키나 누르면 창을 닫습니다."
+    exit 1
 fi
 
 node update-cards-all.js
 status=$?
 printf '\n'
-read -r -p "Enter 키를 누르면 창을 닫을 수 있습니다."
+read -n 1 -s -r -p "아무 키나 누르면 창을 닫습니다."
 exit "$status"
