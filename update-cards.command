@@ -9,7 +9,7 @@ if ! command -v node >/dev/null 2>&1; then
     exit 1
 fi
 
-node update-cards-all.js
+node update-cards.js
 status=$?
 printf '\n'
 read -n 1 -s -r -p "아무 키나 누르면 창을 닫습니다."

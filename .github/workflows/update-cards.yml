@@ -17,7 +17,7 @@ jobs:
       - name: Update all player cards
         env:
           CLASH_ROYALE_API_TOKEN: ${{ secrets.CLASH_ROYALE_API_TOKEN }}
-        run: node update-cards-all.js
+        run: node update-cards.js
       - name: Commit updated cards
         run: |
           if git diff --quiet -- cards.json; then

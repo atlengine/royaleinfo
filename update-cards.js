@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'cards.json');
+const PLAYERS_FILE = path.join(__dirname, 'players.json');
 const ENV_FILE = path.join(__dirname, '.env');
 // Original API base URL is https://api.clashroyale.com/v1
 const API_BASE_URL = 'https://proxy.royaleapi.dev/v1';
@@ -96,15 +97,7 @@ async function readPlayers(file) {
   throw new Error('기존 cards.json의 플레이어 데이터 형식이 올바르지 않습니다.');
 }
 
-async function updateCards(tag, token, options = {}) {
-  const normalizedTag = (tag || '').trim().replace(/^#/, '').toUpperCase();
-  if (!/^[0289PYLQGRJCUV]+$/.test(normalizedTag)) {
-    throw new Error('올바른 플레이어 태그를 입력하세요. 예: #2PP');
-  }
-  if (!token || !token.trim()) {
-    throw new Error('.env 또는 환경 변수에 CLASH_ROYALE_API_TOKEN을 설정하세요.');
-  }
-
+async function updatePlayer(normalizedTag, token, options) {
   const request = options.fetch || fetch;
   const response = await request(
     `${API_BASE_URL}/players/${encodeURIComponent(`#${normalizedTag}`)}`,
@@ -122,6 +115,9 @@ async function updateCards(tag, token, options = {}) {
   const player = await response.json();
   if (!player || !Array.isArray(player.cards) || (player.supportCards != null && !Array.isArray(player.supportCards)) || (player.badges != null && !Array.isArray(player.badges)) || typeof player.name !== 'string' || typeof player.tag !== 'string') {
     throw new Error('API가 예상하지 못한 플레이어 데이터를 반환했습니다.');
+  }
+  if (player.tag.trim().replace(/^#/, '').toUpperCase() !== normalizedTag) {
+    throw new Error('API가 요청한 태그와 다른 플레이어를 반환했습니다.');
   }
   const data = {
     updatedAt: new Date().toISOString(),
@@ -152,14 +148,61 @@ async function updateCards(tag, token, options = {}) {
   return data;
 }
 
+async function updateCards(options = {}) {
+  const playersFile = options.playersFile || PLAYERS_FILE;
+  const contents = await fs.readFile(playersFile, 'utf8');
+  let tags;
+  try {
+    tags = JSON.parse(contents);
+  } catch (error) {
+    throw new Error(`players.json을 읽을 수 없습니다: ${error.message}`);
+  }
+  if (!Array.isArray(tags) || !tags.length) {
+    throw new Error('players.json에 플레이어 태그를 하나 이상 등록하세요.');
+  }
+  const normalizedTags = tags.map((tag) => {
+    if (typeof tag !== 'string') throw new Error('players.json의 플레이어 태그는 문자열이어야 합니다.');
+    const normalized = tag.trim().replace(/^#/, '').toUpperCase();
+    if (!/^[0289PYLQGRJCUV]+$/.test(normalized)) {
+      throw new Error(`players.json에 올바르지 않은 플레이어 태그가 있습니다: ${tag}`);
+    }
+    return normalized;
+  });
+  if (new Set(normalizedTags).size !== normalizedTags.length) {
+    throw new Error('players.json에 중복된 플레이어 태그가 있습니다.');
+  }
+  const token = options.token ?? await readToken();
+  if (typeof token !== 'string' || !token.trim()) {
+    throw new Error('.env 또는 환경 변수에 CLASH_ROYALE_API_TOKEN을 설정하세요.');
+  }
+
+  const log = options.log || console.log;
+  const updated = [];
+  log(`등록된 플레이어 ${normalizedTags.length}명의 카드 데이터를 갱신합니다.\n`);
+  try {
+    for (const tag of normalizedTags) {
+      log(`#${tag} 갱신 중...`);
+      const data = await updatePlayer(tag, token, options);
+      updated.push(data);
+      log(`${data.player.name} (${data.player.tag}) 카드 ${data.cards.length}개 저장 완료\n`);
+    }
+  } catch (error) {
+    throw new Error(`업데이트 중단 (${updated.length}명 완료): ${error.message}`, { cause: error });
+  }
+  log('모든 플레이어 갱신 완료! 브라우저를 새로고침해 주세요.');
+  return updated;
+}
+
 if (require.main === module) {
-  readToken()
-    .then((token) => updateCards(process.argv[2] || process.env.CLASH_ROYALE_PLAYER_TAG, token))
-    .then((data) => console.log(`${data.player.name} (${data.player.tag}) 카드 ${data.cards.length}개를 cards.json에 저장했습니다.`))
-    .catch((error) => {
+  if (process.argv.length > 2) {
+    console.error('플레이어 태그는 명령행 인자가 아닌 players.json에 등록하세요.');
+    process.exitCode = 1;
+  } else {
+    updateCards().catch((error) => {
       console.error(`카드 수집 실패: ${error.message}`);
       process.exitCode = 1;
     });
+  }
 }
 
-module.exports = { updateCards, readToken, readPlayers };
+module.exports = { updateCards, readToken };
