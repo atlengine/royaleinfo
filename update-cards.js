@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'cards.json');
+const LOCAL_DATA_FILE = path.join(__dirname, 'local', 'cards.json');
 const PLAYERS_FILE = path.join(__dirname, 'players.json');
 const ENV_FILE = path.join(__dirname, '.env');
 // Original API base URL is https://api.clashroyale.com/v1
@@ -137,6 +138,7 @@ async function updatePlayer(normalizedTag, token, options) {
   else players[index] = data;
   const temporary = `${file}.${process.pid}.${Date.now()}.tmp`;
   try {
+    await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(temporary, `${JSON.stringify({ players }, null, 2)}\n`, { flag: 'wx' });
     await fs.rename(temporary, file);
   } catch (error) {
@@ -194,11 +196,12 @@ async function updateCards(options = {}) {
 }
 
 if (require.main === module) {
-  if (process.argv.length > 2) {
-    console.error('플레이어 태그는 명령행 인자가 아닌 players.json에 등록하세요.');
+  const args = process.argv.slice(2);
+  if (args.length > 1 || (args.length === 1 && args[0] !== '-local')) {
+    console.error('-local 외의 인자는 사용할 수 없습니다. 플레이어 태그는 players.json에 등록하세요.');
     process.exitCode = 1;
   } else {
-    updateCards().catch((error) => {
+    updateCards(args[0] === '-local' ? { file: LOCAL_DATA_FILE } : {}).catch((error) => {
       console.error(`카드 수집 실패: ${error.message}`);
       process.exitCode = 1;
     });

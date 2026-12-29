@@ -143,9 +143,48 @@ test('목록과 토큰을 검증한 후에만 요청한다', async (t) => {
 });
 
 test('명령행 플레이어 태그를 거부한다', () => {
-  const result = spawnSync(process.execPath, [path.join(__dirname, '../update-cards.js'), '#2PP'], { encoding: 'utf8' });
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /players.json/);
+  for (const args of [['#2PP'], ['-local', '#2PP'], ['--local']]) {
+    const result = spawnSync(process.execPath, [path.join(__dirname, '../update-cards.js'), ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /players.json/);
+  }
+});
+
+test('-local은 로컬 파일만 갱신하고 기본 명령은 루트 파일을 갱신한다', async (t) => {
+  const options = await setup(t);
+  const directory = path.dirname(options.file);
+  const script = path.join(directory, 'update-cards.js');
+  const mockFetch = path.join(directory, 'mock-fetch.js');
+  const localFile = path.join(directory, 'local', 'cards.json');
+  const previous = { player: { name: 'Previous', tag: '#8YY' }, cards: [] };
+  await fs.copyFile(path.join(__dirname, '../update-cards.js'), script);
+  await fs.writeFile(mockFetch, `global.fetch = async () => ({
+    ok: true, json: async () => ({ name: 'Updated', tag: '#2PP', cards: [] })
+  });\n`);
+  const original = JSON.stringify({ players: [previous] });
+  await fs.writeFile(options.file, original);
+  const run = (...args) => spawnSync(process.execPath, ['--require', mockFetch, script, ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, CLASH_ROYALE_API_TOKEN: 'test-token' }
+  });
+
+  const localResult = run('-local');
+  assert.equal(localResult.status, 0, localResult.stderr);
+  assert.equal(await fs.readFile(options.file, 'utf8'), original);
+  const local = JSON.parse(await fs.readFile(localFile, 'utf8'));
+  assert.deepEqual(local.players.map((entry) => entry.player.tag), ['#2PP']);
+
+  local.players.push(previous);
+  await fs.writeFile(localFile, JSON.stringify(local));
+  const secondLocalResult = run('-local');
+  assert.equal(secondLocalResult.status, 0, secondLocalResult.stderr);
+  const updatedLocal = await fs.readFile(localFile, 'utf8');
+  assert.deepEqual(JSON.parse(updatedLocal).players.map((entry) => entry.player.tag), ['#2PP', '#8YY']);
+
+  const defaultResult = run();
+  assert.equal(defaultResult.status, 0, defaultResult.stderr);
+  assert.deepEqual(JSON.parse(await fs.readFile(options.file, 'utf8')).players.map((entry) => entry.player.tag), ['#8YY', '#2PP']);
+  assert.equal(await fs.readFile(localFile, 'utf8'), updatedLocal);
 });
 
 test('.env의 키를 읽고 환경 변수를 우선하며 잘못된 설정을 알린다', async (t) => {
