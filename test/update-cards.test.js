@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { updateCards, readToken } = require('../update-cards');
+const { updateCards, readToken } = require('../scripts/update-cards');
 
 async function setup(t, tags = ['#2PP']) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'royaleinfo-test-'));
@@ -144,25 +144,30 @@ test('목록과 토큰을 검증한 후에만 요청한다', async (t) => {
 
 test('명령행 플레이어 태그를 거부한다', () => {
   for (const args of [['#2PP'], ['-local', '#2PP'], ['--local']]) {
-    const result = spawnSync(process.execPath, [path.join(__dirname, '../update-cards.js'), ...args], { encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [path.join(__dirname, '../scripts/update-cards.js'), ...args], { encoding: 'utf8' });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /players.json/);
   }
 });
 
-test('-local은 로컬 파일만 갱신하고 기본 명령은 루트 파일을 갱신한다', async (t) => {
+test('-local은 로컬 파일만 갱신하고 기본 명령은 공개 파일을 갱신한다', async (t) => {
   const options = await setup(t);
   const directory = path.dirname(options.file);
-  const script = path.join(directory, 'update-cards.js');
+  const script = path.join(directory, 'scripts', 'update-cards.js');
   const mockFetch = path.join(directory, 'mock-fetch.js');
   const localFile = path.join(directory, 'local', 'cards.json');
+  const publicFile = path.join(directory, 'public', 'cards.json');
+  const playersFile = path.join(directory, 'scripts', 'players.json');
   const previous = { player: { name: 'Previous', tag: '#8YY' }, cards: [] };
-  await fs.copyFile(path.join(__dirname, '../update-cards.js'), script);
+  await fs.mkdir(path.dirname(script));
+  await fs.mkdir(path.dirname(publicFile));
+  await fs.copyFile(path.join(__dirname, '../scripts/update-cards.js'), script);
+  await fs.writeFile(playersFile, JSON.stringify(['#2PP']));
   await fs.writeFile(mockFetch, `global.fetch = async () => ({
     ok: true, json: async () => ({ name: 'Updated', tag: '#2PP', cards: [] })
   });\n`);
   const original = JSON.stringify({ players: [previous] });
-  await fs.writeFile(options.file, original);
+  await fs.writeFile(publicFile, original);
   const run = (...args) => spawnSync(process.execPath, ['--require', mockFetch, script, ...args], {
     encoding: 'utf8',
     env: { ...process.env, CLASH_ROYALE_API_TOKEN: 'test-token' }
@@ -170,7 +175,7 @@ test('-local은 로컬 파일만 갱신하고 기본 명령은 루트 파일을 
 
   const localResult = run('-local');
   assert.equal(localResult.status, 0, localResult.stderr);
-  assert.equal(await fs.readFile(options.file, 'utf8'), original);
+  assert.equal(await fs.readFile(publicFile, 'utf8'), original);
   const local = JSON.parse(await fs.readFile(localFile, 'utf8'));
   assert.deepEqual(local.players.map((entry) => entry.player.tag), ['#2PP']);
 
@@ -183,7 +188,7 @@ test('-local은 로컬 파일만 갱신하고 기본 명령은 루트 파일을 
 
   const defaultResult = run();
   assert.equal(defaultResult.status, 0, defaultResult.stderr);
-  assert.deepEqual(JSON.parse(await fs.readFile(options.file, 'utf8')).players.map((entry) => entry.player.tag), ['#8YY', '#2PP']);
+  assert.deepEqual(JSON.parse(await fs.readFile(publicFile, 'utf8')).players.map((entry) => entry.player.tag), ['#8YY', '#2PP']);
   assert.equal(await fs.readFile(localFile, 'utf8'), updatedLocal);
 });
 

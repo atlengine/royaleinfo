@@ -5,7 +5,7 @@
   "description": "Clash Royale player card collection dashboard",
   "scripts": {
     "start": "node server.js",
-    "update": "node update-cards.js",
+    "update": "node scripts/update-cards.js",
     "test": "node --test"
   },
   "engines": {

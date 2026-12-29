@@ -11,7 +11,7 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
    CLASH_ROYALE_API_TOKEN=발급받은_API_키
    ```
 
-3. 프로젝트 루트의 `players.json`에 갱신할 플레이어 태그를 등록합니다. 현재 저장된 플레이어는 이미 등록되어 있습니다. 태그를 추가하거나 삭제하려면 JSON 배열을 편집하세요. 각 태그의 `#`은 생략할 수 있습니다.
+3. `scripts/players.json`에 갱신할 플레이어 태그를 등록합니다. 현재 저장된 플레이어는 이미 등록되어 있습니다. 태그를 추가하거나 삭제하려면 JSON 배열을 편집하세요. 각 태그의 `#`은 생략할 수 있습니다.
 
    ```json
    ["#2PP", "#8YY"]
@@ -25,28 +25,28 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
 
    로컬 데이터만 갱신하려면 `npm run update -- -local`을 실행하세요. `local/`이 없으면 생성하며, `local/cards.json`이 없으면 빈 데이터에서 새로 만듭니다. 기존 로컬 데이터가 있으면 목록에 없는 플레이어도 그대로 보존합니다.
 
-   목록에 없는 플레이어는 갱신하지 않으며, 기존 `cards.json`에서 자동으로 삭제하지도 않습니다. 기존 단일 플레이어 형식의 파일은 갱신 시 자동으로 변환됩니다. 오류가 발생하면 처리를 중단하고 완료된 플레이어 수를 표시하며, 앞서 갱신한 데이터는 유지됩니다. `CLASH_ROYALE_API_TOKEN` 환경 변수가 설정되어 있으면 `.env`보다 우선합니다. API 키는 `cards.json`이나 브라우저로 전달되지 않습니다.
+   목록에 없는 플레이어는 갱신하지 않으며, 기존 `public/cards.json`에서 자동으로 삭제하지도 않습니다. 기존 단일 플레이어 형식의 파일은 갱신 시 자동으로 변환됩니다. 오류가 발생하면 처리를 중단하고 완료된 플레이어 수를 표시하며, 앞서 갱신한 데이터는 유지됩니다. `CLASH_ROYALE_API_TOKEN` 환경 변수가 설정되어 있으면 `.env`보다 우선합니다. API 키는 `cards.json`이나 브라우저로 전달되지 않습니다.
 5. 화면을 실행합니다.
 
    ```sh
    npm start
    ```
 
-   브라우저에서 <http://localhost:3000>을 열고 플레이어를 선택하세요. `local/cards.json`이 있으면 해당 파일을 우선 사용하고, 없으면 `cards.json`을 사용합니다. 기본 수집 명령은 루트의 `cards.json`을 갱신하므로, 로컬 파일이 있는 경우 `npm run update -- -local`로 갱신하거나 로컬 파일을 제거해야 화면에 반영됩니다. 포트를 변경하려면 `PORT=3001 npm start`처럼 실행하세요.
+   브라우저에서 <http://localhost:3000>을 열고 플레이어를 선택하세요. `local/cards.json`이 있으면 해당 파일을 우선 사용하고, 없으면 `public/cards.json`을 사용합니다. 기본 수집 명령은 `public/cards.json`을 갱신하므로, 로컬 파일이 있는 경우 `npm run update -- -local`로 갱신하거나 로컬 파일을 제거해야 화면에 반영됩니다. 포트를 변경하려면 `PORT=3001 npm start`처럼 실행하세요.
 
 ### macOS에서 더블클릭으로 갱신
 
-Finder에서 `update-cards.command`를 더블클릭하면 됩니다. `.env`의 API 키를 사용해 `players.json`에 등록된 모든 플레이어를 차례로 갱신합니다. 완료 후 브라우저를 새로고침하세요. 터미널 창은 결과를 확인할 수 있도록 대기하며, 아무 키나 누르면 스크립트가 종료됩니다.
+Finder에서 `update-cards.command`를 더블클릭하면 됩니다. `.env`의 API 키를 사용해 `scripts/players.json`에 등록된 모든 플레이어의 로컬 데이터를 차례로 갱신합니다. 완료 후 브라우저를 새로고침하세요.
 
 오류가 발생하면 처리를 중단하고 완료된 플레이어 수를 표시합니다. 앞서 갱신한 플레이어의 데이터는 유지됩니다. 실행 권한 오류가 나면 터미널에서 프로젝트 폴더로 이동한 뒤 `chmod +x update-cards.command`를 한 번 실행하세요.
 
 ### GitHub Actions에서 갱신
 
-저장소의 **Settings → Secrets and variables → Actions**에서 `CLASH_ROYALE_API_TOKEN`이라는 이름의 Repository secret을 만들고 API 키를 저장하세요. GitHub의 **Actions → Update cards → Run workflow**에서 실행하면 선택한 브랜치의 `players.json`에 등록된 모든 플레이어를 갱신하고 변경 사항을 해당 브랜치에 커밋합니다.
+저장소의 **Settings → Secrets and variables → Actions**에서 `CLASH_ROYALE_API_TOKEN`이라는 이름의 Repository secret을 만들고 API 키를 저장하세요. GitHub의 **Actions → Update cards → Run workflow**에서 실행하면 선택한 브랜치의 `scripts/players.json`에 등록된 모든 플레이어를 갱신하고 변경 사항을 해당 브랜치에 커밋합니다.
 
 로컬과 GitHub Actions 모두 `proxy.royaleapi.dev`를 통해 요청합니다. 따라서 GitHub-hosted runner의 IP 대신 API 키의 허용 IP에 `45.79.218.79`가 등록되어 있어야 합니다. API 키는 RoyaleAPI proxy로 전달되므로 이 프록시를 신뢰하는 경우에만 사용하세요. 워크플로는 API 키를 로그에 출력하지 않습니다.
 
-GitHub Pages에서 프로젝트 하위 경로(`/royaleinfo/`)로 배포해도 정적 파일과 `cards.json`을 불러오도록 리소스 경로는 상대 경로로 지정되어 있습니다.
+GitHub Pages를 저장소 루트에서 배포하면 기존 주소는 `public/`으로 이동합니다. 정적 파일과 `cards.json`은 해당 경로에서 불러옵니다.
 
 플레이어 응답의 **보유 카드와 타워 카드**(`cards`, `supportCards`)를 표시합니다. 열 제목을 클릭하면 오름차순/내림차순으로 정렬할 수 있고 카드 이름·등급·최소 레벨로 동시에 필터링할 수 있습니다. 모바일에서는 카드형 목록과 정렬 선택 메뉴를 사용하며, 공간 절약을 위해 스타 레벨을 표시하지 않습니다. 최소 레벨은 해당 레벨을 포함하며 게임 내 기준으로 판정합니다. 플레이어를 바꾸면 검색과 필터가 초기화됩니다. 레벨은 **게임 내 현재 레벨**로 표시하고 정렬합니다. API 레벨에 일반 +0, 희귀 +2, 영웅 +5, 전설 +8, 챔피언 +10을 적용합니다. 예를 들어 영웅 카드의 API 레벨 `5`는 화면에서 `10`으로 표시됩니다. `cards.json`의 API 원본 값은 변경하지 않습니다. API가 제공하지 않는 값이나 변환할 수 없는 등급의 레벨은 `—`로 표시하며, 최소 레벨 필터가 적용되면 레벨을 확인할 수 없는 카드는 제외합니다.
 
@@ -62,9 +62,9 @@ GitHub Pages에서 프로젝트 하위 경로(`/royaleinfo/`)로 배포해도 �
 
 ### 한글 카드명
 
-영어 카드명 아래에 한글 이름을 함께 표시하며 두 언어 모두 검색할 수 있습니다. 정렬은 기존 영어 이름 기준을 유지합니다. 카드 ID별 한글 이름은 프로젝트 루트의 `card-names-ko.json`에서 관리합니다. [RoyaleAPI 공개 한국어 번역 데이터](https://github.com/RoyaleAPI/cr-api-data/blob/master/docs/json/cards_i18n.json)를 기본으로 최신 카드명을 보완했으며, 화면에서 외부 번역 서비스를 호출하지 않습니다. 새 카드의 이름이 없으면 `번역 미등록`으로 표시하므로 해당 파일에 이름을 추가하세요. 기존 `cards.json`을 다시 수집할 필요는 없습니다.
+영어 카드명 아래에 한글 이름을 함께 표시하며 두 언어 모두 검색할 수 있습니다. 정렬은 기존 영어 이름 기준을 유지합니다. 카드 ID별 한글 이름은 `public/card-names-ko.json`에서 관리합니다. [RoyaleAPI 공개 한국어 번역 데이터](https://github.com/RoyaleAPI/cr-api-data/blob/master/docs/json/cards_i18n.json)를 기본으로 최신 카드명을 보완했으며, 화면에서 외부 번역 서비스를 호출하지 않습니다. 새 카드의 이름이 없으면 `번역 미등록`으로 표시하므로 해당 파일에 이름을 추가하세요. 기존 `cards.json`을 다시 수집할 필요는 없습니다.
 
-`players.json`과 `cards.json`은 Git에 포함됩니다. 플레이어 정보가 공개 저장소에 올라갈 수 있으므로 공유할 때 주의하세요. `.env`가 이미 Git에 추적된 경우 `.gitignore`만으로는 보호되지 않으므로 추적 여부를 확인하세요. 이 프로젝트는 Supercell과 제휴하지 않았습니다.
+`scripts/players.json`과 `public/cards.json`은 Git에 포함됩니다. 플레이어 정보가 공개 저장소에 올라갈 수 있으므로 공유할 때 주의하세요. `.env`가 이미 Git에 추적된 경우 `.gitignore`만으로는 보호되지 않으므로 추적 여부를 확인하세요. 이 프로젝트는 Supercell과 제휴하지 않았습니다.
 
 ## 테스트
 

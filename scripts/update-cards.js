@@ -1,10 +1,11 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-const DATA_FILE = path.join(__dirname, 'cards.json');
-const LOCAL_DATA_FILE = path.join(__dirname, 'local', 'cards.json');
+const ROOT = path.join(__dirname, '..');
+const DATA_FILE = path.join(ROOT, 'public', 'cards.json');
+const LOCAL_DATA_FILE = path.join(ROOT, 'local', 'cards.json');
 const PLAYERS_FILE = path.join(__dirname, 'players.json');
-const ENV_FILE = path.join(__dirname, '.env');
+const ENV_FILE = path.join(ROOT, '.env');
 // Original API base URL is https://api.clashroyale.com/v1
 const API_BASE_URL = 'https://proxy.royaleapi.dev/v1';
 // Some mastery badges use internal card names rather than the displayed names.

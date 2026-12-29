@@ -24,7 +24,7 @@ async function loadWithResponses(responses) {
     querySelectorAll() { return []; },
     addEventListener() {}
   };
-  const source = await fs.readFile(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const source = await fs.readFile(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
   const context = {
     document,
     window: { matchMedia: () => element(), addEventListener() {} },
