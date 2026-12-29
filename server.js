@@ -7,6 +7,7 @@ const files = {
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/cards.json': ['cards.json', 'application/json; charset=utf-8'],
+  '/local/cards.json': ['local/cards.json', 'application/json; charset=utf-8'],
   '/card-names-ko.json': ['card-names-ko.json', 'application/json; charset=utf-8']
 };
 const port = Number(process.env.PORT || 3000);

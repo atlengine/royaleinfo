@@ -441,7 +441,9 @@ function showPlayer(data) {
 async function loadCards() {
   try {
     const [response, namesResponse] = await Promise.all([
-      fetch('./cards.json', { cache: 'no-store' }),
+      fetch('./local/cards.json', { cache: 'no-store' }).then((localResponse) =>
+        localResponse.status === 404 ? fetch('./cards.json', { cache: 'no-store' }) : localResponse
+      ),
       fetch('./card-names-ko.json', { cache: 'no-store' })
     ]);
     if (response.status === 404) return;
@@ -467,7 +469,7 @@ async function loadCards() {
   } catch (error) {
     console.error('카드 데이터를 불러오지 못했습니다:', error);
     empty.querySelector('strong').textContent = '카드 데이터를 불러오지 못했어요';
-    empty.querySelector('p').textContent = `${error.message} 서버와 cards.json 파일을 확인하세요.`;
+    empty.querySelector('p').textContent = `${error.message} 서버와 카드 데이터 파일을 확인하세요.`;
     empty.querySelector('code').hidden = true;
   }
 }
