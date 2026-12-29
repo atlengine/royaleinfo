@@ -27,7 +27,7 @@ const upgradeCounts = {
   champion: [2, 5, 8, 11, 15]
 };
 let cards = [];
-let sortKey = 'level';
+let sortKey = 'masteryLevel';
 let sortDirection = -1;
 let hasData = false;
 let players = [];
@@ -71,20 +71,35 @@ function masteryCard(card) {
   tile.type = 'button';
   tile.className = 'mastery-tile';
   const masteryLevel = card.mastery?.level;
-  if (Number.isInteger(masteryLevel) && masteryLevel >= 0) tile.dataset.level = String(masteryLevel);
+  if (Number.isInteger(masteryLevel) && masteryLevel >= 0) {
+    tile.dataset.level = String(masteryLevel);
+    tile.dataset.tier = masteryLevel >= 7 ? 'gold' : masteryLevel >= 4 ? 'silver' : 'blue';
+  }
   tile.setAttribute('aria-label', koreanNames[card.id] || card.name || '이름 없음');
+  const frame = document.createElement('span');
+  frame.className = 'mastery-frame';
+  const art = document.createElement('span');
+  art.className = 'mastery-art';
   const iconUrl = card.iconUrls?.medium;
   if (typeof iconUrl === 'string' && /^https:\/\//i.test(iconUrl)) {
     const icon = document.createElement('img');
     icon.src = iconUrl;
     icon.alt = '';
     icon.loading = 'lazy';
-    tile.append(icon);
+    art.append(icon);
   } else {
     const placeholder = document.createElement('span');
     placeholder.className = 'mastery-placeholder';
     placeholder.textContent = '✦';
-    tile.append(placeholder);
+    art.append(placeholder);
+  }
+  frame.append(art);
+  tile.append(frame);
+  if (Number.isInteger(masteryLevel) && masteryLevel >= 4) {
+    const star = document.createElement('span');
+    star.className = 'mastery-star';
+    star.setAttribute('aria-hidden', 'true');
+    tile.append(star);
   }
   const badge = document.createElement('span');
   badge.className = 'mastery-badge';
