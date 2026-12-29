@@ -12,5 +12,5 @@ fi
 node update-cards.js -local
 status=$?
 printf '\n'
-read -n 1 -s -r -p "아무 키나 누르면 창을 닫습니다."
+# read -n 1 -s -r -p "아무 키나 누르면 창을 닫습니다."
 exit "$status"
