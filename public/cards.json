@@ -1,12 +1,12 @@
 {
   "players": [
     {
-      "updatedAt": "2026-12-26T12:01:06.682Z",
+      "updatedAt": "2026-12-29T10:16:04.814Z",
       "player": {
         "name": "Woodstick",
         "tag": "#88V2CJC8",
         "expLevel": 40,
-        "trophies": 6917,
+        "trophies": 6881,
         "clan": {
           "name": "Atisys",
           "badgeId": 16000126
@@ -20,7 +20,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 16,
+          "count": 21,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/cfwk1vzehVyHC-uloEIH6NOI0hOdofCutR5PyhIgO6w.png",
@@ -52,11 +52,11 @@
         {
           "name": "Dark Prince",
           "id": 26000027,
-          "level": 5,
+          "level": 6,
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 131,
+          "count": 101,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
@@ -73,7 +73,7 @@
           "level": 10,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1420,
+          "count": 1450,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/lZD9MILQv7O-P3XBr_xOLS5idwuz3_7Ws9G60U36yhc.png"
@@ -105,7 +105,7 @@
           "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 146,
+          "count": 151,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/fpnESbYqe5GyZmaVVYe-SEu7tE0Kxh_HZyVigzvLjks.png"
@@ -134,26 +134,26 @@
         {
           "name": "Sparky",
           "id": 26000033,
-          "level": 4,
+          "level": 5,
           "maxLevel": 8,
           "rarity": "legendary",
-          "count": 8,
+          "count": 0,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/2GKMkBrArZXgQxf2ygFjDs4VvGYPbx8F6Lj_68iVhIM.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
         {
           "name": "Flying Machine",
           "id": 26000057,
-          "level": 8,
+          "level": 11,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1639,
+          "count": 427,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/hzKNE3QwFcrSrDDRuVW3QY_OnrDPijSiIp-PsWgFevE.png"
@@ -166,11 +166,11 @@
         {
           "name": "Royal Giant",
           "id": 26000024,
-          "level": 10,
+          "level": 11,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 8447,
+          "count": 7447,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/mnlRaNtmfpQx2e6mp70sLd0ND-pKPF70Cf87_agEKg4.png",
@@ -188,7 +188,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 243,
+          "count": 549,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png",
@@ -207,7 +207,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 2,
           "rarity": "rare",
-          "count": 703,
+          "count": 773,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/r05cmpwV1o7i7FHodtZwW3fmjbXCW34IJCsDEV5cZC4.png",
@@ -224,7 +224,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1858,
+          "count": 1862,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/ho0nOG2y3Ch86elHHcocQs8Fv_QNe0cFJ2CijsxABZA.png"
@@ -269,10 +269,10 @@
         {
           "name": "Zappies",
           "id": 26000052,
-          "level": 8,
+          "level": 9,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1401,
+          "count": 1101,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/QZfHRpLRmutZbCr5fpLnTpIp89vLI6NrAwzGZ8tHEc4.png"
@@ -289,7 +289,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 110,
+          "count": 122,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/CoZdp5PpsTH858l212lAMeJxVJ0zxv9V-f5xC8Bvj5g.png",
@@ -339,7 +339,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 2,
           "rarity": "rare",
-          "count": 1520,
+          "count": 1550,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
@@ -353,18 +353,18 @@
         {
           "name": "Ice Wizard",
           "id": 26000023,
-          "level": 2,
+          "level": 3,
           "maxLevel": 8,
           "maxEvolutionLevel": 2,
           "rarity": "legendary",
-          "count": 6,
+          "count": 3,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
             "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
@@ -393,7 +393,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 7232,
+          "count": 7715,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png",
@@ -410,7 +410,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1425,
+          "count": 1438,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/rirYRyHPc97emRjoH-c1O8uZCBzPVnToaGuNGusF3TQ.png"
@@ -427,7 +427,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 5524,
+          "count": 5612,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
@@ -525,7 +525,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 7474,
+          "count": 7496,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/12n1CesxKIcqVYntjxcF36EFA-ONw7Z-DoL0_rQrbdo.png",
@@ -542,7 +542,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1347,
+          "count": 1417,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Ie07nQNK9CjhKOa4-arFAewi4EroqaA-86Xo7r5tx94.png"
@@ -566,7 +566,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/E6RWrnCuk13xMX5OE1EQtLEKTZQV6B78d00y8PlXt6Q.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -577,7 +577,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 1543,
+          "count": 2383,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/dyc50V2cplKi4H7pq1B3I36pl_sEH5DQrNHboS_dbbM.png",
@@ -595,7 +595,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 7574,
+          "count": 7566,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
@@ -613,7 +613,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 79,
+          "count": 80,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/tN9h6lnMNPCNsx0LMFmvpHgznbDZ1fBRkx-C7UfNmfY.png",
@@ -631,7 +631,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 3,
+          "count": 23,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_xPphEfC8eEwFNrfU3cMQG9-f5JaLQ31ARCA7l3XtW4.png",
@@ -654,7 +654,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/unicRQ975sBY2oLtfgZbAI56ZvaWz7azj-vXTLxc0r8.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -690,7 +690,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/lPOSw6H7YOHq2miSCrf7ZDL3ANjhJdPPDYOTujdNrVE.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -700,13 +700,13 @@
           "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 1678,
+          "count": 5878,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/LPg7AGjGI3_xmi7gLLgGC50yKM1jJ2teWkZfoHJcIZo.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -802,7 +802,7 @@
           "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 147,
+          "count": 152,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/I1M20_Zs_p_BS1NaNIVQjuMJkYI_1-ePtwYZahn0JXQ.png"
@@ -838,7 +838,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 157,
+          "count": 192,
           "elixirCost": 7,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/MlArURKhn_zWAZY-Xj1qIRKLVKquarG25BXDjUQajNs.png",
@@ -855,13 +855,13 @@
           "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 8581,
+          "count": 9981,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/KV48DfwVHKx9XCjzBdk3daT_Eb52Me4VgjVO7WctRc4.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -905,7 +905,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1614,
+          "count": 1632,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/l8ZdzzNLcwB4u7ihGgxNFQOjCT_njFuAhZr7D6PRF7E.png"
@@ -927,17 +927,17 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/Y4yWvdwBCg2FpAZgs8T09Gy34WOwpLZW-ttL52Ae8NE.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
         {
           "name": "Three Musketeers",
           "id": 26000028,
-          "level": 11,
+          "level": 12,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 221,
+          "count": 0,
           "elixirCost": 9,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_J2GhbkX3vswaFk1wG-dopwiHyNc_YiPhwroiKF3Mek.png"
@@ -1012,7 +1012,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/fAOToOi1pRy7svN2xQS6mDkhQw2pj9m_17FauaNqyl4.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
@@ -1057,7 +1057,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 90,
+          "count": 95,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/SoW16cY3jXBwaTDvb39DkqiVsoFVaDWbzf5QBYphJrY.png",
@@ -1127,7 +1127,7 @@
           "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 147,
+          "count": 153,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/aqwxRz8HXzqlMCO4WMXNA1txynjXTsLinknqsgZLbok.png"
@@ -1169,7 +1169,7 @@
             "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Avli3W7BxU9HQ2SoLiXnBgGx25FoNXUSFm7OcAk68ek.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
@@ -1232,7 +1232,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 5966,
+          "count": 6080,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png",
@@ -1250,7 +1250,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 8428,
+          "count": 8530,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/lv1budiafU9XmSdrDkk0NYyqASAFYyZ06CPysXKZXlA.png",
@@ -1264,11 +1264,11 @@
         {
           "name": "Goblin Cage",
           "id": 27000012,
-          "level": 8,
+          "level": 9,
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 2179,
+          "count": 1878,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vD24bBgK4rSq7wx5QEbuqChtPMRFviL_ep76GwQw1yA.png",
@@ -1287,7 +1287,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 0,
+          "count": 22,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png",
@@ -1304,7 +1304,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1469,
+          "count": 1557,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/BGLo3Grsp81c72EpxLLk-Sofk3VY56zahnUNOv3JcT0.png"
@@ -1320,7 +1320,7 @@
           "level": 11,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 7053,
+          "count": 7141,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/16-BqusVvynIgYI8_Jci3LDC-r8AI_xaIYLgXqtlmS8.png"
@@ -1336,7 +1336,7 @@
           "level": 12,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 5608,
+          "count": 5958,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/yHGpoEnmUWPGV_hBbhn-Kk-Bs838OjGzWzJJlQpQKQA.png"
@@ -1360,7 +1360,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/jcNyYGUiXXNz3kuz8NBkHNKNREQKraXlb_Ts7rhCIdM.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -1378,7 +1378,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -1388,7 +1388,7 @@
           "level": 6,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 125,
+          "count": 134,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/1ArKfLJxYo6_NU_S9cAeIrfbXqWH0oULVJXedxBXQlU.png"
@@ -1405,7 +1405,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 146,
+          "count": 152,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png",
@@ -1483,17 +1483,17 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/U2KZ3g0wyufcuA5P2Xrn3Z3lr1WiJmc5S0IWOZHgizQ.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
         {
           "name": "Elixir Golem",
           "id": 26000067,
-          "level": 8,
+          "level": 9,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 572,
+          "count": 272,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/puhMsZjCIqy21HW3hYxjrk_xt8NIPyFqjRy-BeLKZwo.png"
@@ -1510,7 +1510,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 80,
+          "count": 510,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/W4Hmp8MTSdXANN8KdblbtHwtsbt0o749BbxNqmJYfA8.png",
@@ -1561,7 +1561,7 @@
           "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 22,
+          "count": 132,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/WKd4-IAFsgPpMo7dDi9sujmYjRhOMEWiE07OUJpvD9g.png"
@@ -1577,13 +1577,13 @@
           "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 0,
+          "count": 100,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/qPOtg9uONh47_NLxGhhFc_ww9PlZ6z3Ry507q1NZUXs.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
@@ -1594,7 +1594,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 1,
+          "count": 4,
           "elixirCost": 7,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
@@ -1629,7 +1629,7 @@
           "level": 11,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 1018,
+          "count": 1017,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Ubu0oUl8tZkusnkZf8Xv9Vno5IO29Y-jbZ4fhoNJ5oc.png"
@@ -1646,25 +1646,25 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 2,
           "rarity": "rare",
-          "count": 1403,
+          "count": 1423,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png",
             "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png"
           },
           "mastery": {
-            "level": 2,
+            "level": 3,
             "maxLevel": 10
           }
         },
         {
           "name": "Wizard",
           "id": 26000017,
-          "level": 11,
+          "level": 12,
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 986,
+          "count": 236,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png",
@@ -1683,7 +1683,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 3060,
+          "count": 3372,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -1734,28 +1734,28 @@
         {
           "name": "Dart Goblin",
           "id": 26000040,
-          "level": 11,
+          "level": 12,
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 1023,
+          "count": 273,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/BmpK3bqEAviflqHCdxxnfm-_l3pRPJw3qxHkwS55nCY.png",
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/BmpK3bqEAviflqHCdxxnfm-_l3pRPJw3qxHkwS55nCY.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
         {
           "name": "Suspicious Bush",
           "id": 26000097,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 9,
+          "count": 0,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vqTzGAjseQv9F5rf4tsFWeocvg0dyPw1j_nB1cmDZfI.png"
@@ -1818,10 +1818,10 @@
         {
           "name": "Minion Giant",
           "id": 26000107,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 16,
+          "count": 110,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png"
@@ -1834,7 +1834,7 @@
         {
           "name": "Goblin Drill",
           "id": 27000013,
-          "level": 2,
+          "level": 3,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
@@ -1900,16 +1900,16 @@
         {
           "name": "Barbarian King",
           "id": 26000108,
-          "level": 1,
+          "level": 3,
           "maxLevel": 6,
           "rarity": "champion",
-          "count": 1,
+          "count": 2,
           "elixirCost": 7,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 3,
             "maxLevel": 10
           }
         },
@@ -1953,7 +1953,7 @@
           "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 80,
+          "count": 89,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/BykyeWDqzn4PlHSszu3NbrXT1mHxW2EA8vHbQGR5LDE.png"
@@ -2004,7 +2004,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -2020,7 +2020,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/-iLlotr6GCFndL_1BSBqWBb6DnsHBhLerd5EblZDNfU.png"
           },
           "mastery": {
-            "level": 1,
+            "level": 2,
             "maxLevel": 10
           }
         },
@@ -2070,6 +2070,32 @@
           }
         },
         {
+          "name": "Goblinstein",
+          "id": 26000099,
+          "level": 2,
+          "maxLevel": 6,
+          "rarity": "champion",
+          "count": 1,
+          "elixirCost": 5,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/mQ20B49dXdk7Nv0lMdLw175M3YvkSpN6KNnho8UKBd8.png"
+          },
+          "mastery": null
+        },
+        {
+          "name": "Boss Bandit",
+          "id": 26000103,
+          "level": 2,
+          "maxLevel": 6,
+          "rarity": "champion",
+          "count": 1,
+          "elixirCost": 6,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/nuceG9o7rAyvyc7D3sp2QSiRYtSOEgraq0NJkDf729s.png"
+          },
+          "mastery": null
+        },
+        {
           "name": "Tower Princess",
           "id": 159000000,
           "level": 14,
@@ -2096,12 +2122,12 @@
       ]
     },
     {
-      "updatedAt": "2026-12-26T12:01:07.031Z",
+      "updatedAt": "2026-12-29T10:16:05.208Z",
       "player": {
         "name": "viollette",
         "tag": "#VC9GCY0RG",
         "expLevel": 1,
-        "trophies": 5413,
+        "trophies": 5370,
         "clan": {
           "name": "Canadian Hozers",
           "badgeId": 16000076
@@ -2111,12 +2137,12 @@
         {
           "name": "Knight",
           "id": 26000000,
-          "level": 9,
+          "level": 10,
           "evolutionLevel": 1,
           "maxLevel": 16,
           "maxEvolutionLevel": 3,
           "rarity": "common",
-          "count": 88,
+          "count": 80,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png",
@@ -2131,7 +2157,7 @@
         {
           "name": "Archers",
           "id": 26000001,
-          "level": 8,
+          "level": 10,
           "evolutionLevel": 1,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
@@ -2150,10 +2176,10 @@
         {
           "name": "Minions",
           "id": 26000005,
-          "level": 9,
+          "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 252,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/yHGpoEnmUWPGV_hBbhn-Kk-Bs838OjGzWzJJlQpQKQA.png"
@@ -2217,11 +2243,11 @@
         {
           "name": "Mini P.E.K.K.A",
           "id": 26000018,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "maxEvolutionLevel": 2,
           "rarity": "rare",
-          "count": 90,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
@@ -2235,12 +2261,12 @@
         {
           "name": "Musketeer",
           "id": 26000014,
-          "level": 7,
+          "level": 8,
           "evolutionLevel": 1,
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 19,
+          "count": 40,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png",
@@ -2255,10 +2281,10 @@
         {
           "name": "Spear Goblins",
           "id": 26000019,
-          "level": 9,
+          "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 218,
+          "count": 0,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/FSDFotjaXidI4ku_WFpVCTWS1hKGnFh1sxX0lxM43_E.png"
@@ -2271,11 +2297,11 @@
         {
           "name": "Goblins",
           "id": 26000002,
-          "level": 8,
+          "level": 9,
           "maxLevel": 16,
           "maxEvolutionLevel": 2,
           "rarity": "common",
-          "count": 145,
+          "count": 125,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/X_DQUye_OaS3QN6VC9CPw05Fit7wvSm3XegXIXKP--0.png",
@@ -2305,11 +2331,11 @@
         {
           "name": "Bomber",
           "id": 26000013,
-          "level": 8,
+          "level": 9,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 100,
+          "count": 19,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/12n1CesxKIcqVYntjxcF36EFA-ONw7Z-DoL0_rQrbdo.png",
@@ -2327,7 +2353,7 @@
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 15,
+          "count": 19,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vD24bBgK4rSq7wx5QEbuqChtPMRFviL_ep76GwQw1yA.png",
@@ -2341,11 +2367,11 @@
         {
           "name": "Skeletons",
           "id": 26000010,
-          "level": 8,
+          "level": 11,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 0,
+          "count": 300,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/oO7iKMU5m0cdxhYPZA3nWQiAUh2yoGgdThLWB1rVSec.png",
@@ -2359,11 +2385,12 @@
         {
           "name": "Valkyrie",
           "id": 26000011,
-          "level": 7,
+          "level": 8,
+          "evolutionLevel": 2,
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 99,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
@@ -2378,12 +2405,12 @@
         {
           "name": "Cannon",
           "id": 27000000,
-          "level": 8,
+          "level": 9,
           "evolutionLevel": 1,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 147,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/nZK1y-beLxO5vnlyUhK6-2zH2NzXJwqykcosqQ1cmZ8.png",
@@ -2402,7 +2429,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 0,
+          "count": 19,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/TvJsuu2S4yhyk1jVYUAQwdKOnW4U77KuWWOTPOWnwfI.png",
@@ -2453,7 +2480,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 35,
+          "count": 75,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/GSHY_wrooMMLET6bG_WJB8redtwx66c4i80ipi4gYOM.png"
@@ -2485,7 +2512,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 74,
+          "count": 124,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/rirYRyHPc97emRjoH-c1O8uZCBzPVnToaGuNGusF3TQ.png"
@@ -2498,11 +2525,11 @@
         {
           "name": "Wizard",
           "id": 26000017,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "maxEvolutionLevel": 3,
           "rarity": "rare",
-          "count": 20,
+          "count": 0,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png",
@@ -2517,10 +2544,10 @@
         {
           "name": "Fire Spirit",
           "id": 26000031,
-          "level": 8,
+          "level": 9,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 282,
+          "count": 0,
           "elixirCost": 1,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/16-BqusVvynIgYI8_Jci3LDC-r8AI_xaIYLgXqtlmS8.png"
@@ -2538,7 +2565,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 268,
+          "count": 260,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -2584,11 +2611,11 @@
         {
           "name": "Bats",
           "id": 26000049,
-          "level": 7,
+          "level": 8,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 119,
+          "count": 0,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
@@ -2659,7 +2686,7 @@
           "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 0,
+          "count": 257,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/hzKNE3QwFcrSrDDRuVW3QY_OnrDPijSiIp-PsWgFevE.png"
@@ -2676,7 +2703,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 425,
+          "count": 550,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/mnlRaNtmfpQx2e6mp70sLd0ND-pKPF70Cf87_agEKg4.png",
@@ -2726,11 +2753,11 @@
         {
           "name": "Dark Prince",
           "id": 26000027,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 18,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
@@ -2784,7 +2811,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 19,
+          "count": 80,
           "elixirCost": 7,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/jcNyYGUiXXNz3kuz8NBkHNKNREQKraXlb_Ts7rhCIdM.png",
@@ -2814,10 +2841,10 @@
         {
           "name": "Three Musketeers",
           "id": 26000028,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 69,
+          "count": 0,
           "elixirCost": 9,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_J2GhbkX3vswaFk1wG-dopwiHyNc_YiPhwroiKF3Mek.png"
@@ -2830,10 +2857,10 @@
         {
           "name": "Minion Giant",
           "id": 26000107,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 144,
+          "count": 252,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png"
@@ -2862,10 +2889,10 @@
         {
           "name": "Battle Healer",
           "id": 26000068,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 192,
+          "count": 27,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/KdwXcoigS2Kg-cgA7BJJIANbUJG6SNgjetRQ-MegZ08.png"
@@ -2896,11 +2923,11 @@
         {
           "name": "Baby Dragon",
           "id": 26000015,
-          "level": 5,
+          "level": 6,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 28,
+          "count": 13,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/cjC9n4AvEZJ3urkVh-rwBkJ-aRSsydIMqSAV48hAih0.png",
@@ -2914,10 +2941,10 @@
         {
           "name": "Prince",
           "id": 26000016,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 5,
+          "count": 0,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/3JntJV62aY0G1Qh6LIs-ek-0ayeYFY3VItpG7cb9I60.png"
@@ -2933,7 +2960,7 @@
           "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 14,
+          "count": 19,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/V5sJlPuo2WBRtirJ1lGEPJA4NvQ0KPwFeMrpxLX5z_8.png"
@@ -2969,7 +2996,7 @@
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 1,
+          "count": 6,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/fAOToOi1pRy7svN2xQS6mDkhQw2pj9m_17FauaNqyl4.png",
@@ -2986,7 +3013,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 84,
+          "count": 99,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/ho0nOG2y3Ch86elHHcocQs8Fv_QNe0cFJ2CijsxABZA.png"
@@ -3036,11 +3063,11 @@
         {
           "name": "Goblin Giant",
           "id": 26000060,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 7,
+          "count": 0,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/SoW16cY3jXBwaTDvb39DkqiVsoFVaDWbzf5QBYphJrY.png",
@@ -3072,10 +3099,10 @@
         {
           "name": "Guards",
           "id": 26000025,
-          "level": 5,
+          "level": 7,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 0,
+          "count": 28,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/1ArKfLJxYo6_NU_S9cAeIrfbXqWH0oULVJXedxBXQlU.png"
@@ -3124,10 +3151,10 @@
         {
           "name": "Zappies",
           "id": 26000052,
-          "level": 6,
+          "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 0,
+          "count": 15,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/QZfHRpLRmutZbCr5fpLnTpIp89vLI6NrAwzGZ8tHEc4.png"
@@ -3156,11 +3183,11 @@
         {
           "name": "Skeleton Barrel",
           "id": 26000056,
-          "level": 9,
+          "level": 10,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 350,
+          "count": 303,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png",
@@ -3178,7 +3205,7 @@
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 357,
+          "count": 932,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png",
@@ -3210,18 +3237,18 @@
         {
           "name": "Furnace",
           "id": 27000010,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "maxEvolutionLevel": 1,
           "rarity": "rare",
-          "count": 20,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/iqbDiG7yYRIzvCPXdt9zPb3IvMt7F7Gi4wIPnh2x4aI.png",
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/iqbDiG7yYRIzvCPXdt9zPb3IvMt7F7Gi4wIPnh2x4aI.png"
           },
           "mastery": {
-            "level": 3,
+            "level": 4,
             "maxLevel": 10
           }
         },
@@ -3247,7 +3274,7 @@
           "level": 10,
           "maxLevel": 16,
           "rarity": "common",
-          "count": 483,
+          "count": 533,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/NHflxzVAQT4oAz7eDfdueqpictb5vrWezn1nuqFhE4w.png"
@@ -3260,11 +3287,11 @@
         {
           "name": "Minion Horde",
           "id": 26000022,
-          "level": 8,
+          "level": 10,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 244,
+          "count": 0,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
@@ -3294,10 +3321,10 @@
         {
           "name": "Rune Giant",
           "id": 26000101,
-          "level": 3,
+          "level": 4,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 4,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/UogMnGHQXT-TOVXRxslKdAKXUPhqUvrD_hV9x8lbzdE.png"
@@ -3346,11 +3373,11 @@
         {
           "name": "Hunter",
           "id": 26000044,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 9,
+          "count": 0,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/VNabB1WKnYtYRSG7X_FZfnZjQDHTBs9A96OGMFmecrA.png",
@@ -3375,7 +3402,7 @@
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/O2NycChSNhn_UK9nqBXUhhC_lILkiANzPuJjtjoz0CE.png"
           },
           "mastery": {
-            "level": 6,
+            "level": 7,
             "maxLevel": 10
           }
         },
@@ -3414,10 +3441,10 @@
         {
           "name": "Poison",
           "id": 28000009,
-          "level": 3,
+          "level": 4,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 5,
+          "count": 1,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/98HDkG2189yOULcVG9jz2QbJKtfuhH21DIrIjkOjxI8.png"
@@ -3430,11 +3457,11 @@
         {
           "name": "Electro Dragon",
           "id": 26000063,
-          "level": 5,
+          "level": 6,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 16,
+          "count": 6,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/tN9h6lnMNPCNsx0LMFmvpHgznbDZ1fBRkx-C7UfNmfY.png",
@@ -3448,11 +3475,11 @@
         {
           "name": "Wall Breakers",
           "id": 26000058,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 10,
+          "count": 0,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_xPphEfC8eEwFNrfU3cMQG9-f5JaLQ31ARCA7l3XtW4.png",
@@ -3469,7 +3496,7 @@
           "level": 7,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 4,
+          "count": 25,
           "elixirCost": 4,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/KVVOgdn40xasFLYuQv8Go_U_LCV7wSG9q9eE1H7f3Qk.png"
@@ -3482,11 +3509,11 @@
         {
           "name": "Firecracker",
           "id": 26000064,
-          "level": 8,
+          "level": 9,
           "maxLevel": 16,
           "maxEvolutionLevel": 1,
           "rarity": "common",
-          "count": 103,
+          "count": 120,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png",
@@ -3534,12 +3561,12 @@
         {
           "name": "Mirror",
           "id": 28000006,
-          "level": 3,
+          "level": 6,
           "evolutionLevel": 1,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 9,
+          "count": 47,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png",
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png"
@@ -3568,11 +3595,11 @@
         {
           "name": "Bowler",
           "id": 26000034,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 2,
           "rarity": "epic",
-          "count": 16,
+          "count": 27,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
@@ -3627,7 +3654,7 @@
             "medium": "https://api-assets.clashroyale.com/cards/300/Y4yWvdwBCg2FpAZgs8T09Gy34WOwpLZW-ttL52Ae8NE.png"
           },
           "mastery": {
-            "level": 6,
+            "level": 7,
             "maxLevel": 10
           }
         },
@@ -3650,11 +3677,11 @@
         {
           "name": "Electro Giant",
           "id": 26000085,
-          "level": 3,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 2,
+          "count": 0,
           "elixirCost": 7,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
@@ -3684,11 +3711,11 @@
         {
           "name": "Ice Wizard",
           "id": 26000023,
-          "level": 1,
+          "level": 2,
           "maxLevel": 8,
           "maxEvolutionLevel": 2,
           "rarity": "legendary",
-          "count": 1,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
@@ -3804,17 +3831,20 @@
         {
           "name": "Executioner",
           "id": 26000045,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "maxEvolutionLevel": 1,
           "rarity": "epic",
-          "count": 4,
+          "count": 0,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/9XL5BP2mqzV8kza6KF8rOxrpCZTyuGLp2l413DTjEoM.png",
             "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/9XL5BP2mqzV8kza6KF8rOxrpCZTyuGLp2l413DTjEoM.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Ronin",
@@ -3851,10 +3881,10 @@
         {
           "name": "Elixir Golem",
           "id": 26000067,
-          "level": 7,
+          "level": 8,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 54,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/puhMsZjCIqy21HW3hYxjrk_xt8NIPyFqjRy-BeLKZwo.png"
@@ -3875,15 +3905,18 @@
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/LPg7AGjGI3_xmi7gLLgGC50yKM1jJ2teWkZfoHJcIZo.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Clone",
           "id": 28000013,
-          "level": 4,
+          "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 11,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/mHVCet-1TkwWq-pxVIU2ZWY9_2z7Z7wtP25ArEUsP_g.png"
@@ -3896,10 +3929,10 @@
         {
           "name": "Elixir Collector",
           "id": 27000007,
-          "level": 5,
+          "level": 6,
           "maxLevel": 14,
           "rarity": "rare",
-          "count": 24,
+          "count": 20,
           "elixirCost": 6,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/BGLo3Grsp81c72EpxLLk-Sofk3VY56zahnUNOv3JcT0.png"
@@ -3912,10 +3945,10 @@
         {
           "name": "Tornado",
           "id": 28000012,
-          "level": 1,
+          "level": 3,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 1,
+          "count": 0,
           "elixirCost": 3,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/QJB-QK1QJHdw4hjpAwVSyZBozc2ZWAR9pQ-SMUyKaT0.png"
@@ -3928,10 +3961,10 @@
         {
           "name": "Cannon Cart",
           "id": 26000054,
-          "level": 2,
+          "level": 5,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 3,
+          "count": 0,
           "elixirCost": 5,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/aqwxRz8HXzqlMCO4WMXNA1txynjXTsLinknqsgZLbok.png"
@@ -3957,15 +3990,84 @@
         {
           "name": "Rage",
           "id": 28000002,
-          "level": 3,
+          "level": 4,
           "maxLevel": 11,
           "rarity": "epic",
-          "count": 2,
+          "count": 9,
           "elixirCost": 2,
           "iconUrls": {
             "medium": "https://api-assets.clashroyale.com/cards/300/bGP21OOmcpHMJ5ZA79bHVV2D-NzPtDkvBskCNJb7pg0.png"
           },
-          "mastery": null
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
+        },
+        {
+          "name": "Barbarian King",
+          "id": 26000108,
+          "level": 3,
+          "maxLevel": 6,
+          "rarity": "champion",
+          "count": 0,
+          "elixirCost": 7,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png"
+          },
+          "mastery": {
+            "level": 2,
+            "maxLevel": 10
+          }
+        },
+        {
+          "name": "Fisherman",
+          "id": 26000061,
+          "level": 1,
+          "maxLevel": 8,
+          "rarity": "legendary",
+          "count": 1,
+          "elixirCost": 3,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/U2KZ3g0wyufcuA5P2Xrn3Z3lr1WiJmc5S0IWOZHgizQ.png"
+          },
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
+        },
+        {
+          "name": "Goblin Machine",
+          "id": 26000096,
+          "level": 2,
+          "maxLevel": 8,
+          "rarity": "legendary",
+          "count": 0,
+          "elixirCost": 5,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/-iLlotr6GCFndL_1BSBqWBb6DnsHBhLerd5EblZDNfU.png"
+          },
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
+        },
+        {
+          "name": "Goblin Drill",
+          "id": 27000013,
+          "level": 3,
+          "maxLevel": 11,
+          "maxEvolutionLevel": 1,
+          "rarity": "epic",
+          "count": 7,
+          "elixirCost": 4,
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/eN2TKUYbih-26yBi0xy5LVFOA0zDftgDqxxnVfdIg1o.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/eN2TKUYbih-26yBi0xy5LVFOA0zDftgDqxxnVfdIg1o.png"
+          },
+          "mastery": {
+            "level": 1,
+            "maxLevel": 10
+          }
         },
         {
           "name": "Tower Princess",
