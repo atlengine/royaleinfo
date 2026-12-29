@@ -64,6 +64,10 @@
           <label class="select-wrap"><span class="sr-only">희귀도 필터</span><select id="rarity-filter"><option value="">모든 등급</option></select></label>
           <label class="select-wrap"><span class="sr-only">최소 레벨 필터</span><select id="min-level-filter"><option value="">모든 레벨</option></select></label>
           <label class="select-wrap"><span class="sr-only">마스터리 레벨 필터</span><select id="min-mastery-filter"><option value="">모든 마스터리</option></select></label>
+          <div class="view-switch" role="group" aria-label="보기 모드">
+            <button type="button" id="list-view" aria-pressed="true">목록</button>
+            <button type="button" id="mastery-view" aria-pressed="false">마스터리</button>
+          </div>
           <div class="mobile-sort">
             <label for="mobile-sort">정렬</label>
             <select id="mobile-sort">
@@ -72,6 +76,7 @@
               <option value="level" selected>레벨</option>
               <option value="elixirCost">엘릭서</option>
               <option value="masteryLevel">마스터리 레벨</option>
+              <option class="desktop-sort-option" value="starLevel">스타 레벨</option>
             </select>
             <button id="mobile-sort-direction" type="button" aria-label="내림차순 정렬">↓</button>
           </div>
@@ -90,6 +95,7 @@
           <tbody id="card-rows"></tbody>
         </table>
         <div id="mobile-cards" class="mobile-cards" aria-label="카드 목록"></div>
+        <div id="mastery-cards" class="mastery-cards" aria-label="마스터리 카드 목록" hidden></div>
         <div class="empty-state" id="empty-state" role="status"><div class="empty-icon">♧</div><strong>아직 불러온 카드가 없어요</strong><p>터미널에서 카드 수집 명령을 실행하면<br>여기에 컬렉션이 표시됩니다.</p><code>npm run update</code></div>
       </div>
       <div class="table-footer"><span id="result-count">총 0장의 카드</span><span><span class="footer-dot"></span> OFFICIAL API DATA</span></div>
@@ -97,6 +103,7 @@
     <div class="below-note"><span>ⓘ</span> 레벨과 최소 레벨 필터는 게임 내 기준입니다. 보유 수량은 보유 장수 / 다음 레벨 강화에 필요한 장수 (충족률)이며, 100% 이상은 초록색으로 표시합니다. 최대 레벨은 MAX로 표시합니다.</div>
     <div class="below-note"><span>ⓘ</span> 마스터리는 레벨별 색상과 7칸으로 표시합니다. 마우스를 올리면 정확한 레벨을 확인할 수 있습니다. 레벨 7 이상은 모든 칸이 채워집니다. 배지가 없는 카드는 —로 표시합니다.</div>
   </main>
+  <div id="mastery-tooltip" class="mastery-tooltip" role="tooltip" hidden></div>
   <footer class="site-footer"><span><b>royal<span>info</span></b> <i> / </i> YOUR COLLECTION, AT A GLANCE.</span><span>Not affiliated with Supercell. · Data from Clash Royale API</span></footer>
 </body>
 </html>

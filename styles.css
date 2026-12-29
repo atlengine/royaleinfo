@@ -786,34 +786,47 @@ tbody tr:hover {
   border-color: var(--mastery-color, #8170d1);
   box-shadow: inset 0 0.5px 0 #ffffff35;
 }
-.mastery-blocks[data-level="1"] {
+.mastery-tile[data-level="0"] {
+  --mastery-color: #9c91df;
+}
+.mastery-blocks[data-level="1"],
+.mastery-tile[data-level="1"] {
   --mastery-color: #64748b;
 }
-.mastery-blocks[data-level="2"] {
+.mastery-blocks[data-level="2"],
+.mastery-tile[data-level="2"] {
   --mastery-color: #ea780c;
 }
-.mastery-blocks[data-level="3"] {
+.mastery-blocks[data-level="3"],
+.mastery-tile[data-level="3"] {
   --mastery-color: #2563eb;
 }
-.mastery-blocks[data-level="4"] {
+.mastery-blocks[data-level="4"],
+.mastery-tile[data-level="4"] {
   --mastery-color: #db5757;
 }
-.mastery-blocks[data-level="5"] {
+.mastery-blocks[data-level="5"],
+.mastery-tile[data-level="5"] {
   --mastery-color: #059669;
 }
-.mastery-blocks[data-level="6"] {
+.mastery-blocks[data-level="6"],
+.mastery-tile[data-level="6"] {
   --mastery-color: #7c3aed;
 }
-.mastery-blocks[data-level="7"] {
+.mastery-blocks[data-level="7"],
+.mastery-tile[data-level="7"] {
   --mastery-color: #d4a017;
 }
-.mastery-blocks[data-level="8"] {
+.mastery-blocks[data-level="8"],
+.mastery-tile[data-level="8"] {
   --mastery-color: #0891b2;
 }
-.mastery-blocks[data-level="9"] {
+.mastery-blocks[data-level="9"],
+.mastery-tile[data-level="9"] {
   --mastery-color: #dc2626;
 }
-.mastery-blocks[data-level="10"] {
+.mastery-blocks[data-level="10"],
+.mastery-tile[data-level="10"] {
   --mastery-color: #312e81;
 }
 .quantity-ready {
@@ -824,7 +837,133 @@ tbody tr:hover {
 .mobile-sort {
   display: none;
 }
+.view-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #e8eaf1;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.view-switch button {
+  border: 0;
+  border-radius: 5px;
+  padding: 0 10px;
+  background: transparent;
+  color: #727b8d;
+  cursor: pointer;
+  font-size: calc(12px * var(--font-scale, 1));
+}
+.view-switch button[aria-pressed="true"] {
+  background: #efedff;
+  color: #6f62d3;
+  font-weight: 700;
+}
+.is-mastery-view .mobile-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 8px 0 12px;
+  border: 1px solid #e8eaf1;
+  border-radius: 8px;
+  background: #fafbfc;
+  color: #727b8d;
+  font-size: calc(12px * var(--font-scale, 1));
+}
+.is-mastery-view .mobile-sort select {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.is-mastery-view .mobile-sort button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: #efedff;
+  color: #6f62d3;
+  cursor: pointer;
+}
+.mastery-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 16px;
+  padding: 24px 28px;
+  border-top: 1px solid #f0f1f5;
+}
+.mastery-tile {
+  position: relative;
+  min-width: 0;
+  padding: 4px;
+  border: 4px solid var(--mastery-color, #b9bfcb);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #e8eaf1);
+  box-shadow: inset 0 0 0 2px #ffffffa6, 0 3px 8px #303a5a24;
+  cursor: pointer;
+}
+.mastery-tile:focus-visible {
+  outline: 3px solid #5143c3;
+  outline-offset: 3px;
+}
+.mastery-tile img,
+.mastery-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 70 / 87;
+  object-fit: contain;
+}
+.mastery-placeholder {
+  display: grid;
+  place-items: center;
+  color: #9c91df;
+  font-size: 30px;
+}
+.mastery-badge {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  min-width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--mastery-color, #929aaa);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mastery-tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: calc(100vw - 16px);
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #20283d;
+  color: #fff;
+  box-shadow: 0 4px 12px #20283d40;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  pointer-events: none;
+}
 @media (max-width: 600px) {
+  .desktop-sort-option {
+    display: none;
+  }
+  .view-switch {
+    min-height: 44px;
+  }
+  .view-switch button {
+    flex: 1;
+  }
+  .mastery-cards {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
   .card-image-preview {
     display: none;
   }

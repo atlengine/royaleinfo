@@ -1,5 +1,9 @@
 const rows = document.querySelector('#card-rows');
 const mobileRows = document.querySelector('#mobile-cards');
+const masteryCards = document.querySelector('#mastery-cards');
+const masteryTooltip = document.querySelector('#mastery-tooltip');
+const listView = document.querySelector('#list-view');
+const masteryView = document.querySelector('#mastery-view');
 const empty = document.querySelector('#empty-state');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#rarity-filter');
@@ -30,6 +34,87 @@ let players = [];
 let koreanNames = {};
 let imagePreview;
 let previewIcon;
+let tooltipCard;
+
+function hideMasteryTooltip() {
+  if (tooltipCard) tooltipCard.removeAttribute('aria-describedby');
+  tooltipCard = null;
+  masteryTooltip.hidden = true;
+}
+
+function positionMasteryTooltip() {
+  const cardRect = tooltipCard.getBoundingClientRect();
+  const tooltipRect = masteryTooltip.getBoundingClientRect();
+  const gap = 8;
+  const left = Math.max(gap, Math.min(cardRect.left, window.innerWidth - tooltipRect.width - gap));
+  const below = cardRect.bottom + gap;
+  const top = below + tooltipRect.height <= window.innerHeight - gap
+    ? below
+    : Math.max(gap, cardRect.top - tooltipRect.height - gap);
+  masteryTooltip.style.left = `${left}px`;
+  masteryTooltip.style.top = `${top}px`;
+}
+
+function showMasteryTooltip(tile, card) {
+  hideMasteryTooltip();
+  tooltipCard = tile;
+  const name = koreanNames[card.id] ? `${koreanNames[card.id]} (${card.name || '이름 없음'})` : card.name || '이름 없음';
+  const masteryLevel = card.mastery?.level;
+  masteryTooltip.textContent = `${name}\n레벨: ${number(gameLevel(card, 'level'))}\n엘릭서: ${number(card.elixirCost)}\n마스터리 레벨: ${Number.isInteger(masteryLevel) && masteryLevel >= 0 ? number(masteryLevel) : '—'}`;
+  masteryTooltip.hidden = false;
+  tile.setAttribute('aria-describedby', masteryTooltip.id);
+  positionMasteryTooltip();
+}
+
+function masteryCard(card) {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'mastery-tile';
+  const masteryLevel = card.mastery?.level;
+  if (Number.isInteger(masteryLevel) && masteryLevel >= 0) tile.dataset.level = String(masteryLevel);
+  tile.setAttribute('aria-label', koreanNames[card.id] || card.name || '이름 없음');
+  const iconUrl = card.iconUrls?.medium;
+  if (typeof iconUrl === 'string' && /^https:\/\//i.test(iconUrl)) {
+    const icon = document.createElement('img');
+    icon.src = iconUrl;
+    icon.alt = '';
+    icon.loading = 'lazy';
+    tile.append(icon);
+  } else {
+    const placeholder = document.createElement('span');
+    placeholder.className = 'mastery-placeholder';
+    placeholder.textContent = '✦';
+    tile.append(placeholder);
+  }
+  const badge = document.createElement('span');
+  badge.className = 'mastery-badge';
+  badge.textContent = Number.isInteger(masteryLevel) && masteryLevel >= 0 ? number(masteryLevel) : '—';
+  badge.setAttribute('aria-hidden', 'true');
+  tile.append(badge);
+  tile.addEventListener('mouseenter', () => showMasteryTooltip(tile, card));
+  tile.addEventListener('mouseleave', () => {
+    if (document.activeElement !== tile) hideMasteryTooltip();
+  });
+  tile.addEventListener('focus', () => showMasteryTooltip(tile, card));
+  tile.addEventListener('click', () => {
+    if (masteryTooltip.hidden) showMasteryTooltip(tile, card);
+  });
+  tile.addEventListener('blur', () => {
+    if (tooltipCard === tile) hideMasteryTooltip();
+  });
+  return tile;
+}
+
+function setView(isMastery) {
+  hideImagePreview();
+  hideMasteryTooltip();
+  listView.setAttribute('aria-pressed', String(!isMastery));
+  masteryView.setAttribute('aria-pressed', String(isMastery));
+  document.querySelector('.collection').classList.toggle('is-mastery-view', isMastery);
+  document.querySelector('.table-wrap > table').hidden = isMastery;
+  mobileRows.hidden = isMastery;
+  masteryCards.hidden = !isMastery;
+}
 
 function text(selector, value) {
   document.querySelector(selector).textContent = value;
@@ -188,6 +273,7 @@ function matchesMasteryFilter(card, value) {
 
 function render() {
   hideImagePreview();
+  hideMasteryTooltip();
   const query = search.value.trim().toLocaleLowerCase();
   const minimumLevel = Number(minLevelFilter.value);
   const visible = cards.filter((card) => {
@@ -201,7 +287,9 @@ function render() {
 
   rows.replaceChildren();
   mobileRows.replaceChildren();
+  masteryCards.replaceChildren();
   for (const card of visible) {
+    masteryCards.append(masteryCard(card));
     const row = document.createElement('tr');
     const nameCell = cell(row, '', '카드');
     const wrapper = document.createElement('div');
@@ -370,10 +458,19 @@ async function loadCards() {
 }
 
 playerSelect.addEventListener('change', () => showPlayer(players[Number(playerSelect.value)]));
+listView.addEventListener('click', () => setView(false));
+masteryView.addEventListener('click', () => setView(true));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideMasteryTooltip();
+});
 window.addEventListener('scroll', () => {
   if (previewIcon && imagePreview && !imagePreview.hidden) positionImagePreview();
+  if (tooltipCard && !masteryTooltip.hidden) positionMasteryTooltip();
 }, true);
-window.addEventListener('resize', hideImagePreview);
+window.addEventListener('resize', () => {
+  hideImagePreview();
+  hideMasteryTooltip();
+});
 search.addEventListener('input', render);
 filter.addEventListener('change', render);
 minLevelFilter.addEventListener('change', render);
