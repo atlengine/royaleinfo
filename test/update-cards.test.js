@@ -156,16 +156,21 @@ test('-local은 로컬 파일만 갱신하고 기본 명령은 공개 파일을 
   const script = path.join(directory, 'scripts', 'update-cards.js');
   const mockFetch = path.join(directory, 'mock-fetch.js');
   const localFile = path.join(directory, 'local', 'cards.json');
+  const localHtml = path.join(directory, 'local', 'index.html');
   const publicFile = path.join(directory, 'public', 'cards.json');
   const playersFile = path.join(directory, 'scripts', 'players.json');
   const previous = { player: { name: 'Previous', tag: '#8YY' }, cards: [] };
   await fs.mkdir(path.dirname(script));
   await fs.mkdir(path.dirname(publicFile));
   await fs.copyFile(path.join(__dirname, '../scripts/update-cards.js'), script);
+  await fs.copyFile(path.join(__dirname, '../public/index.html'), path.join(directory, 'public/index.html'));
+  await fs.copyFile(path.join(__dirname, '../public/card-names-ko.json'), path.join(directory, 'public/card-names-ko.json'));
   await fs.writeFile(playersFile, JSON.stringify(['#2PP']));
-  await fs.writeFile(mockFetch, `global.fetch = async () => ({
-    ok: true, json: async () => ({ name: 'Updated', tag: '#2PP', cards: [] })
-  });\n`);
+  await fs.writeFile(mockFetch, `global.fetch = async (url) => {
+    const tag = decodeURIComponent(url.split('/').pop());
+    if (tag === '#8YY') return { ok: false, status: 403 };
+    return { ok: true, json: async () => ({ name: 'Updated $& </script><script>alert(1)</script>', tag, cards: [] }) };
+  };\n`);
   const original = JSON.stringify({ players: [previous] });
   await fs.writeFile(publicFile, original);
   const run = (...args) => spawnSync(process.execPath, ['--require', mockFetch, script, ...args], {
@@ -178,6 +183,16 @@ test('-local은 로컬 파일만 갱신하고 기본 명령은 공개 파일을 
   assert.equal(await fs.readFile(publicFile, 'utf8'), original);
   const local = JSON.parse(await fs.readFile(localFile, 'utf8'));
   assert.deepEqual(local.players.map((entry) => entry.player.tag), ['#2PP']);
+  const html = await fs.readFile(localHtml, 'utf8');
+  assert.match(html, /href="\.\.\/public\/styles\.css"/);
+  assert.match(html, /src="\.\.\/public\/app\.js"/);
+  const embedded = html.match(/<script type="application\/json" id="local-cards-data">(.*?)<\/script>/s);
+  assert.ok(embedded);
+  assert.deepEqual(JSON.parse(embedded[1]), local);
+  assert.ok(!html.includes('</script><script>alert(1)'));
+  const names = html.match(/<script type="application\/json" id="local-card-names">(.*?)<\/script>/s);
+  assert.ok(names);
+  assert.deepEqual(JSON.parse(names[1]), JSON.parse(await fs.readFile(path.join(directory, 'public/card-names-ko.json'), 'utf8')));
 
   local.players.push(previous);
   await fs.writeFile(localFile, JSON.stringify(local));
@@ -185,11 +200,28 @@ test('-local은 로컬 파일만 갱신하고 기본 명령은 공개 파일을 
   assert.equal(secondLocalResult.status, 0, secondLocalResult.stderr);
   const updatedLocal = await fs.readFile(localFile, 'utf8');
   assert.deepEqual(JSON.parse(updatedLocal).players.map((entry) => entry.player.tag), ['#2PP', '#8YY']);
+  const updatedHtml = await fs.readFile(localHtml, 'utf8');
+  assert.deepEqual(JSON.parse(updatedHtml.match(/id="local-cards-data">(.*?)<\/script>/s)[1]), JSON.parse(updatedLocal));
 
   const defaultResult = run();
   assert.equal(defaultResult.status, 0, defaultResult.stderr);
   assert.deepEqual(JSON.parse(await fs.readFile(publicFile, 'utf8')).players.map((entry) => entry.player.tag), ['#8YY', '#2PP']);
   assert.equal(await fs.readFile(localFile, 'utf8'), updatedLocal);
+  assert.equal(await fs.readFile(localHtml, 'utf8'), updatedHtml);
+
+  await fs.writeFile(playersFile, JSON.stringify(['#2PP', '#8YY']));
+  const failedResult = run('-local');
+  assert.equal(failedResult.status, 1);
+  assert.match(failedResult.stderr, /1명 완료.*403/);
+  const partialData = JSON.parse(await fs.readFile(localFile, 'utf8'));
+  const partialHtml = await fs.readFile(localHtml, 'utf8');
+  assert.deepEqual(JSON.parse(partialHtml.match(/id="local-cards-data">(.*?)<\/script>/s)[1]), partialData);
+
+  await fs.unlink(path.join(directory, 'public/index.html'));
+  const generationFailure = run('-local');
+  assert.equal(generationFailure.status, 1);
+  assert.match(generationFailure.stderr, /1명 완료.*ENOENT/);
+  assert.equal(await fs.readFile(localHtml, 'utf8'), partialHtml);
 });
 
 test('.env의 키를 읽고 환경 변수를 우선하며 잘못된 설정을 알린다', async (t) => {

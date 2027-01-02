@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const vm = require('node:vm');
 
-async function loadWithResponses(responses) {
+async function loadWithResponses(responses, embedded = {}) {
   const requests = [];
   const parsed = [];
   const errors = [];
@@ -18,6 +18,9 @@ async function loadWithResponses(responses) {
   });
   const document = {
     querySelector(selector) {
+      if (selector === '#local-cards-data' || selector === '#local-card-names') {
+        return embedded[selector] === undefined ? null : { textContent: embedded[selector] };
+      }
       if (!elements.has(selector)) elements.set(selector, element());
       return elements.get(selector);
     },
@@ -73,4 +76,24 @@ test('로컬 카드 데이터 요청 오류는 기본 파일로 숨기지 않는
   assert.deepEqual(parsed, []);
   assert.equal(errors.length, 1);
   assert.match(errors[0][1].message, /500/);
+});
+
+test('HTML에 포함된 데이터는 네트워크 요청 없이 사용한다', async () => {
+  const { requests, errors } = await loadWithResponses({}, {
+    '#local-cards-data': '{"players":[]}',
+    '#local-card-names': '{"1":"기사"}'
+  });
+  assert.deepEqual(requests, []);
+  assert.deepEqual(errors, []);
+});
+
+test('HTML에 포함된 데이터가 누락되거나 잘못되면 오류를 표시한다', async () => {
+  for (const embedded of [
+    { '#local-cards-data': '{"players":[]}' },
+    { '#local-cards-data': '{', '#local-card-names': '{}' }
+  ]) {
+    const { requests, errors } = await loadWithResponses({}, embedded);
+    assert.deepEqual(requests, []);
+    assert.equal(errors.length, 1);
+  }
 });

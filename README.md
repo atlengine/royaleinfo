@@ -23,10 +23,12 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
    npm run update
    ```
 
-   로컬 데이터만 갱신하려면 `npm run update -- -local`을 실행하세요. `local/`이 없으면 생성하며, `local/cards.json`이 없으면 빈 데이터에서 새로 만듭니다. 기존 로컬 데이터가 있으면 목록에 없는 플레이어도 그대로 보존합니다.
+   로컬 데이터와 서버 없이 열 수 있는 화면을 갱신하려면 `npm run update -- -local`을 실행하세요. `local/`이 없으면 생성하며, `local/cards.json`이 없으면 빈 데이터에서 새로 만듭니다. 기존 로컬 데이터가 있으면 목록에 없는 플레이어도 그대로 보존합니다. 각 플레이어를 저장할 때마다 `local/index.html`도 갱신하므로, 이후 플레이어의 수집이 실패해도 완료된 데이터가 화면에 반영됩니다. HTML 생성이 실패하면 오류를 표시하며 이미 저장한 카드 데이터는 유지됩니다.
 
    목록에 없는 플레이어는 갱신하지 않으며, 기존 `public/cards.json`에서 자동으로 삭제하지도 않습니다. 기존 단일 플레이어 형식의 파일은 갱신 시 자동으로 변환됩니다. 오류가 발생하면 처리를 중단하고 완료된 플레이어 수를 표시하며, 앞서 갱신한 데이터는 유지됩니다. `CLASH_ROYALE_API_TOKEN` 환경 변수가 설정되어 있으면 `.env`보다 우선합니다. API 키는 `cards.json`이나 브라우저로 전달되지 않습니다.
-5. 화면을 실행합니다.
+5. 로컬 화면은 Finder에서 `local/index.html`을 열면 됩니다. 별도의 서버는 필요하지 않습니다. 기존 `public/`의 CSS와 JavaScript를 사용하므로 프로젝트 폴더 구조를 유지하세요. 카드 이미지와 웹 폰트는 인터넷 연결이 필요합니다.
+
+   서버로 실행하려면 다음 명령을 사용합니다.
 
    ```sh
    npm start
@@ -36,7 +38,7 @@ Clash Royale 공식 API에서 특정 플레이어의 보유 카드를 수집하�
 
 ### macOS에서 더블클릭으로 갱신
 
-Finder에서 `update-cards.command`를 더블클릭하면 됩니다. `.env`의 API 키를 사용해 `scripts/players.json`에 등록된 모든 플레이어의 로컬 데이터를 차례로 갱신합니다. 완료 후 브라우저를 새로고침하세요.
+Finder에서 `update-cards.command`를 더블클릭하면 됩니다. `.env`의 API 키를 사용해 `scripts/players.json`에 등록된 모든 플레이어의 로컬 데이터와 `local/index.html`을 차례로 갱신합니다. 완료 후 `local/index.html`을 열거나 브라우저를 새로고침하세요.
 
 오류가 발생하면 처리를 중단하고 완료된 플레이어 수를 표시합니다. 앞서 갱신한 플레이어의 데이터는 유지됩니다. 실행 권한 오류가 나면 터미널에서 프로젝트 폴더로 이동한 뒤 `chmod +x update-cards.command`를 한 번 실행하세요.
 

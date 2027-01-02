@@ -440,21 +440,30 @@ function showPlayer(data) {
 
 async function loadCards() {
   try {
-    const [response, namesResponse] = await Promise.all([
-      fetch('./local/cards.json', { cache: 'no-store' }).then((localResponse) =>
-        localResponse.status === 404 ? fetch('./cards.json', { cache: 'no-store' }) : localResponse
-      ),
-      fetch('./card-names-ko.json', { cache: 'no-store' })
-    ]);
-    if (response.status === 404) return;
-    if (!response.ok) throw new Error(`데이터 요청 실패 (${response.status})`);
-    if (!namesResponse.ok) throw new Error(`한글 카드명 요청 실패 (${namesResponse.status})`);
-    koreanNames = await namesResponse.json();
+    const localCards = document.querySelector('#local-cards-data');
+    const localNames = document.querySelector('#local-card-names');
+    let data;
+    if (localCards || localNames) {
+      if (!localCards || !localNames) throw new Error('로컬 HTML의 데이터가 누락되었습니다.');
+      data = JSON.parse(localCards.textContent);
+      koreanNames = JSON.parse(localNames.textContent);
+    } else {
+      const [response, namesResponse] = await Promise.all([
+        fetch('./local/cards.json', { cache: 'no-store' }).then((localResponse) =>
+          localResponse.status === 404 ? fetch('./cards.json', { cache: 'no-store' }) : localResponse
+        ),
+        fetch('./card-names-ko.json', { cache: 'no-store' })
+      ]);
+      if (response.status === 404) return;
+      if (!response.ok) throw new Error(`데이터 요청 실패 (${response.status})`);
+      if (!namesResponse.ok) throw new Error(`한글 카드명 요청 실패 (${namesResponse.status})`);
+      koreanNames = await namesResponse.json();
+      data = await response.json();
+    }
     if (!koreanNames || typeof koreanNames !== 'object' || Array.isArray(koreanNames) ||
       Object.values(koreanNames).some((name) => typeof name !== 'string' || !name.trim())) {
       throw new Error('한글 카드명 데이터 형식이 올바르지 않습니다.');
     }
-    const data = await response.json();
     const isPlayerData = (entry) => entry && entry.player && typeof entry.player.name === 'string' &&
       typeof entry.player.tag === 'string' && Array.isArray(entry.cards);
     players = isPlayerData(data) ? [data] : data?.players;
@@ -469,7 +478,7 @@ async function loadCards() {
   } catch (error) {
     console.error('카드 데이터를 불러오지 못했습니다:', error);
     empty.querySelector('strong').textContent = '카드 데이터를 불러오지 못했어요';
-    empty.querySelector('p').textContent = `${error.message} 서버와 카드 데이터 파일을 확인하세요.`;
+    empty.querySelector('p').textContent = `${error.message} 카드 데이터와 실행 환경을 확인하세요.`;
     empty.querySelector('code').hidden = true;
   }
 }

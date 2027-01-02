@@ -4,6 +4,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const DATA_FILE = path.join(ROOT, 'public', 'cards.json');
 const LOCAL_DATA_FILE = path.join(ROOT, 'local', 'cards.json');
+const LOCAL_HTML_FILE = path.join(ROOT, 'local', 'index.html');
 const PLAYERS_FILE = path.join(__dirname, 'players.json');
 const ENV_FILE = path.join(ROOT, '.env');
 // Original API base URL is https://api.clashroyale.com/v1
@@ -99,6 +100,34 @@ async function readPlayers(file) {
   throw new Error('기존 cards.json의 플레이어 데이터 형식이 올바르지 않습니다.');
 }
 
+async function writeLocalHtml() {
+  const [template, cards, names] = await Promise.all([
+    fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
+    fs.readFile(LOCAL_DATA_FILE, 'utf8'),
+    fs.readFile(path.join(ROOT, 'public', 'card-names-ko.json'), 'utf8')
+  ]);
+  const script = '<script src="./app.js" defer></script>';
+  const stylesheet = '<link rel="stylesheet" href="./styles.css">';
+  if (!template.includes(script) || !template.includes(stylesheet)) {
+    throw new Error('로컬 HTML을 생성할 수 없습니다: 화면 템플릿을 확인하세요.');
+  }
+  const json = (content) => JSON.stringify(JSON.parse(content)).replace(/</g, '\\u003c');
+  const html = template
+    .replace(stylesheet, '<link rel="stylesheet" href="../public/styles.css">')
+    .replace(script, () => `<script type="application/json" id="local-cards-data">${json(cards)}</script>\n  <script type="application/json" id="local-card-names">${json(names)}</script>\n  <script src="../public/app.js" defer></script>`)
+    .replace('class="brand" href="./"', 'class="brand" href="./index.html"');
+  const temporary = `${LOCAL_HTML_FILE}.${process.pid}.${Date.now()}.tmp`;
+  try {
+    await fs.writeFile(temporary, html, { flag: 'wx' });
+    await fs.rename(temporary, LOCAL_HTML_FILE);
+  } catch (error) {
+    await fs.rm(temporary, { force: true }).catch((cleanupError) => {
+      console.error(`임시 파일 삭제 실패: ${cleanupError.message}`);
+    });
+    throw error;
+  }
+}
+
 async function updatePlayer(normalizedTag, token, options) {
   const request = options.fetch || fetch;
   const response = await request(
@@ -187,12 +216,15 @@ async function updateCards(options = {}) {
       log(`#${tag} 갱신 중...`);
       const data = await updatePlayer(tag, token, options);
       updated.push(data);
+      if (options.localHtml) await writeLocalHtml();
       log(`${data.player.name} (${data.player.tag}) 카드 ${data.cards.length}개 저장 완료\n`);
     }
   } catch (error) {
     throw new Error(`업데이트 중단 (${updated.length}명 완료): ${error.message}`, { cause: error });
   }
-  log('모든 플레이어 갱신 완료! 브라우저를 새로고침해 주세요.');
+  log(options.localHtml
+    ? '모든 플레이어 갱신 완료! local/index.html을 열거나 새로고침해 주세요.'
+    : '모든 플레이어 갱신 완료! 브라우저를 새로고침해 주세요.');
   return updated;
 }
 
@@ -202,11 +234,11 @@ if (require.main === module) {
     console.error('-local 외의 인자는 사용할 수 없습니다. 플레이어 태그는 players.json에 등록하세요.');
     process.exitCode = 1;
   } else {
-    updateCards(args[0] === '-local' ? { file: LOCAL_DATA_FILE } : {}).catch((error) => {
+    updateCards(args[0] === '-local' ? { file: LOCAL_DATA_FILE, localHtml: true } : {}).catch((error) => {
       console.error(`카드 수집 실패: ${error.message}`);
       process.exitCode = 1;
     });
   }
 }
 
-module.exports = { updateCards, readToken };
+module.exports = { updateCards, readToken, writeLocalHtml };
